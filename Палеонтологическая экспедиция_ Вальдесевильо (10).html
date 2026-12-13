@@ -1,0 +1,3029 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Палеонтологическая экспедиция: Вальдесевильо</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* Палитра слоистого известняка, охра и терракота Вальдесевильо (Ла-Риоха) */
+        :root {
+            --limestone-light: #f6efe2;
+            --limestone-mid: #e8dec8;
+            --ochre-warm: #d4a359;
+            --terracotta: #b85a34;
+            --earth-dark: #3d2e1e;
+            --journal-paper: #fbf7ef;
+            --sage-olive: #5b7b4a;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--limestone-light);
+            color: var(--earth-dark);
+            touch-action: none;
+        }
+
+        .font-serif-journal {
+            font-family: 'Merriweather', Georgia, 'Times New Roman', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive, 'Comic Sans MS', sans-serif;
+        }
+
+        /* Текстура осадочных плит долины Сидакос */
+        .rock-slab-bg {
+            background-color: #dec8a4;
+            background-image:
+                radial-gradient(circle at 20% 25%, rgba(255, 248, 232, 0.58) 0%, transparent 44%),
+                radial-gradient(circle at 78% 70%, rgba(182, 121, 68, 0.32) 0%, transparent 50%),
+                radial-gradient(circle at 50% 45%, rgba(214, 174, 118, 0.25) 0%, transparent 62%),
+                repeating-linear-gradient(9deg, rgba(132, 98, 62, 0.05) 0px, rgba(132, 98, 62, 0.05) 2px, transparent 2px, transparent 16px),
+                repeating-linear-gradient(-81deg, rgba(86, 62, 38, 0.04) 0px, rgba(86, 62, 38, 0.04) 1px, transparent 1px, transparent 22px);
+        }
+
+        /* Нераскрытый участок известняка на склоне */
+        .crusted-rock-node {
+            background: radial-gradient(circle at 35% 30%, #d4be9a 0%, #b99e75 58%, #9b7f58 100%);
+            box-shadow:
+                inset 0 2px 5px rgba(255, 248, 232, 0.45),
+                inset 0 -3px 6px rgba(66, 48, 30, 0.38),
+                0 4px 10px rgba(61, 46, 30, 0.24);
+        }
+
+        /* Бумага полевого журнала */
+        .notebook-paper {
+            background-color: #fcf9f2;
+            background-image: linear-gradient(to bottom, transparent 25px, rgba(164, 184, 204, 0.35) 26px);
+            background-size: 100% 26px;
+            box-shadow: inset 18px 0 24px -18px rgba(61, 46, 30, 0.25), 0 6px 16px rgba(61, 46, 30, 0.12);
+        }
+
+        @keyframes cameraFlash {
+            0% { opacity: 0.92; }
+            100% { opacity: 0; }
+        }
+        .flash-effect {
+            animation: cameraFlash 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes sitePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(184, 90, 52, 0.42); }
+            50% { transform: scale(1.04); box-shadow: 0 0 0 7px rgba(184, 90, 52, 0); }
+        }
+        .site-marker-pulse {
+            animation: sitePulse 2.8s infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(212, 163, 89, 0.16);
+            border-radius: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(184, 90, 52, 0.48);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body class="h-full w-full flex flex-col">
+
+    <!-- Вспышка фотоаппарата при съёмке ракурсов -->
+    <div id="camera-flash-overlay" class="fixed inset-0 bg-white pointer-events-none opacity-0 z-[70]"></div>
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН 1: СТАРТОВЫЙ ВЫБОР ЦЕЛИ                             -->
+    <!-- ========================================================= -->
+    <div id="screen-start" class="fixed inset-0 z-40 bg-[#f6efe2] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="max-w-4xl w-full bg-[#fbf7ef] rounded-3xl shadow-2xl border-2 border-[#d8c3a0] overflow-hidden my-auto">
+            <div class="bg-gradient-to-r from-[#b85a34] via-[#c76d44] to-[#d4954a] p-5 sm:p-7 text-[#fbf7ef] relative overflow-hidden">
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                    <div class="space-y-2">
+                        <div class="inline-flex items-center gap-2 bg-black/20 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold tracking-wider uppercase">
+                            <span>Ла-Риоха • Энсисо • Участок Вальдесевильо</span>
+                        </div>
+                        <h1 class="text-xl sm:text-3xl font-extrabold font-serif-journal tracking-tight">
+                            Палеонтологическая экспедиция: Вальдесевильо
+                        </h1>
+                        <p class="text-xs sm:text-base text-[#fbf7ef]/95 max-w-2xl leading-relaxed">
+                            Солнечный скальный пласт в долине Сидакос хранит окаменевшие отпечатки нижнего мела возрастом около 125 миллионов лет. Когда-то здесь было илистое дно древнего водоёма, по которому проходили динозавры. Со временем мягкий грунт затвердел, а оставленные следы превратились в каменные свидетельства доисторической жизни.
+                        </p>
+                        <p class="text-xs sm:text-base text-[#fbf7ef]/95 max-w-2xl leading-relaxed">
+                            Вы стали участником палеонтологической экспедиции. Внимательно изучите находки, распознайте следы, определите их принадлежность и восстановите, кто оставил эти отпечатки миллионы лет назад.
+                        </p>
+                    </div>
+                    <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                        <button type="button" onclick="openAchievementsModal()" class="inline-flex items-center gap-1.5 bg-black/25 hover:bg-black/35 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border border-white/25 transition cursor-pointer">
+                            <span>🏆</span>
+                            <span>Достижения</span>
+                            <span id="start-ach-badge" class="bg-[#fbf7ef] text-[#3d2e1e] text-xs px-2 py-0.5 rounded-full font-extrabold">0/10</span>
+                        </button>
+                        <div class="hidden md:flex flex-col items-end text-right bg-black/15 px-3 py-2 rounded-2xl border border-white/20">
+                            <span class="text-[11px] uppercase opacity-80">Сохранность пласта</span>
+                            <span class="font-bold text-sm">Строго <i>in situ</i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 sm:p-7">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+                    <h2 class="text-base sm:text-xl font-bold text-[#3d2e1e]">
+                        Выберите цель исследования (нужно подтвердить 5 следов):
+                    </h2>
+                    <button type="button" onclick="startMission('random')" class="inline-flex items-center justify-center gap-2 bg-[#3d2e1e] hover:bg-[#523f30] active:scale-95 text-[#fbf7ef] text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow transition cursor-pointer shrink-0">
+                        <span>🎲</span>
+                        <span>Случайная цель</span>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 sm:gap-4">
+                    <button type="button" onclick="startMission('theropod')" class="group text-left bg-[#f6efe2] hover:bg-[#efe2cc] border-2 border-[#d8c3a0] hover:border-[#b85a34] rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="w-11 h-11 rounded-xl bg-[#b85a34]/15 text-[#b85a34] flex items-center justify-center text-2xl font-bold">🦖</span>
+                                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#b85a34]/15 text-[#b85a34]">Цель №1</span>
+                            </div>
+                            <h3 class="font-bold text-base sm:text-lg text-[#3d2e1e] group-hover:text-[#b85a34] transition">
+                                Охота на тероподов
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#634e3c] mt-1.5 leading-relaxed">
+                                Найдите <b>5 следов двуногих хищников</b>: вытянутые трёхпалые отпечатки с острыми когтями и узкой пяткой.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-[#d8c3a0]/60 flex items-center justify-between text-xs font-semibold text-[#b85a34]">
+                            <span>Начать с этой целью</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="startMission('iguanodont')" class="group text-left bg-[#f6efe2] hover:bg-[#efe2cc] border-2 border-[#d8c3a0] hover:border-[#5b7b4a] rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="w-11 h-11 rounded-xl bg-[#5b7b4a]/15 text-[#5b7b4a] flex items-center justify-center text-2xl font-bold">🌿</span>
+                                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#5b7b4a]/15 text-[#5b7b4a]">Цель №2</span>
+                            </div>
+                            <h3 class="font-bold text-base sm:text-lg text-[#3d2e1e] group-hover:text-[#5b7b4a] transition">
+                                Маршрут игуанодонтов
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#634e3c] mt-1.5 leading-relaxed">
+                                Подтвердите <b>5 следов травоядных орнитопод</b>: широкие массивные отпечатки с тупыми пальцами-«копытцами» и широкой пяткой.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-[#d8c3a0]/60 flex items-center justify-between text-xs font-semibold text-[#5b7b4a]">
+                            <span>Начать с этой целью</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </button>
+
+                    <button type="button" onclick="startMission('sauropod')" class="group text-left bg-[#f6efe2] hover:bg-[#efe2cc] border-2 border-[#d8c3a0] hover:border-[#8a643b] rounded-2xl p-4 transition-all shadow-sm hover:shadow-md flex flex-col justify-between cursor-pointer">
+                        <div>
+                            <div class="flex items-center justify-between mb-2.5">
+                                <span class="w-11 h-11 rounded-xl bg-[#8a643b]/15 text-[#8a643b] flex items-center justify-center text-2xl font-bold">🦕</span>
+                                <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#8a643b]/15 text-[#8a643b]">Цель №3</span>
+                            </div>
+                            <h3 class="font-bold text-base sm:text-lg text-[#3d2e1e] group-hover:text-[#8a643b] transition">
+                                Тропа гигантов-зауроподов
+                            </h3>
+                            <p class="text-xs sm:text-sm text-[#634e3c] mt-1.5 leading-relaxed">
+                                Отыщите <b>5 глубоких колоссальных отпечатков</b> четвероногих гигантов с мощными валиками выдавленного ила по краям.
+                            </p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-[#d8c3a0]/60 flex items-center justify-between text-xs font-semibold text-[#8a643b]">
+                            <span>Начать с этой целью</span>
+                            <span class="group-hover:translate-x-1 transition-transform">→</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ВЕРХНЯЯ ПАНЕЛЬ (HUD) ЭКСПЕДИЦИИ                           -->
+    <!-- ========================================================= -->
+    <header class="bg-[#fbf7ef] border-b-2 border-[#d8c3a0] px-2.5 sm:px-5 py-2 flex items-center justify-between gap-2 z-20 shadow-sm shrink-0">
+        <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="openMissionInfoModal()" title="Открыть описание текущей миссии" class="inline-flex items-center gap-1.5 h-10 px-2.5 rounded-xl bg-[#f2e6d0] hover:bg-[#e7d5b5] active:scale-95 border-2 border-[#cbb289] text-[#3d2e1e] transition cursor-pointer">
+                <span id="hud-goal-badge" class="text-xl leading-none">🦖</span>
+                <span class="text-[11px] font-bold text-[#7d6448] leading-none">ℹ️</span>
+            </button>
+            <div class="inline-flex items-center h-10 px-3 rounded-xl bg-[#b85a34] text-white font-extrabold text-sm sm:text-base shadow-sm whitespace-nowrap" id="hud-progress-pill">
+                0 / 5
+            </div>
+        </div>
+
+        <div class="hidden lg:flex items-center gap-1.5" id="hud-segments">
+            <div class="w-8 h-2.5 rounded-full bg-[#e8dec8]"></div>
+            <div class="w-8 h-2.5 rounded-full bg-[#e8dec8]"></div>
+            <div class="w-8 h-2.5 rounded-full bg-[#e8dec8]"></div>
+            <div class="w-8 h-2.5 rounded-full bg-[#e8dec8]"></div>
+            <div class="w-8 h-2.5 rounded-full bg-[#e8dec8]"></div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button type="button" id="btn-sound-toggle" onclick="toggleSound()" title="Звуки инструментов" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#f2e6d0] hover:bg-[#e7d5b5] border border-[#cbb289] text-base transition cursor-pointer">
+                🔊
+            </button>
+            <button type="button" onclick="openAchievementsModal()" title="Достижения экспедиции" class="inline-flex items-center gap-1 h-10 px-2.5 rounded-xl bg-[#f2e6d0] hover:bg-[#e7d5b5] border border-[#cbb289] text-[#3d2e1e] text-xs font-bold transition cursor-pointer whitespace-nowrap">
+                <span>🏆</span>
+                <span id="hud-ach-count" class="bg-[#b85a34] text-white text-[11px] px-1.5 py-0.5 rounded-full font-extrabold">0/10</span>
+            </button>
+            <button type="button" onclick="openJournalModal()" title="Научный каталог находок" class="inline-flex items-center gap-1 h-10 px-2.5 rounded-xl bg-[#f2e6d0] hover:bg-[#e7d5b5] border border-[#cbb289] text-[#3d2e1e] text-xs font-bold transition cursor-pointer whitespace-nowrap">
+                <span>📓</span>
+                <span id="hud-archive-count" class="bg-[#3d2e1e] text-[#fbf7ef] text-[11px] px-1.5 py-0.5 rounded-full font-extrabold">0</span>
+            </button>
+            <button type="button" onclick="returnToStartScreen()" title="Сбросить миссию и выбрать новую цель" class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[#3d2e1e] hover:bg-[#544132] text-[#fbf7ef] text-base transition cursor-pointer">
+                🔄
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН 2: БОЛЬШОЙ ПАНОРАМНЫЙ ПЛАСТ ВАЛЬДЕСЕВИЛЬО           -->
+    <!-- ========================================================= -->
+    <main id="slab-viewport" class="relative flex-1 w-full overflow-hidden rock-slab-bg cursor-grab active:cursor-grabbing">
+        <div id="slab-world" class="absolute top-0 left-0 origin-top-left" style="width: 1720px; height: 1280px;">
+            <svg id="slab-geology-svg" width="1720" height="1280" viewBox="0 0 1720 1280" class="absolute inset-0 pointer-events-none">
+                <defs>
+                    <filter id="rockShadow" x="-15%" y="-15%" width="130%" height="130%">
+                        <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#4a3723" flood-opacity="0.24"/>
+                    </filter>
+                    <filter id="terraceShadow" x="-10%" y="-10%" width="120%" height="125%">
+                        <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#4d351e" flood-opacity="0.24"/>
+                    </filter>
+                    <linearGradient id="ochreStrata1" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#e4cfa9"/>
+                        <stop offset="50%" stop-color="#d5b88c"/>
+                        <stop offset="100%" stop-color="#c49f6e"/>
+                    </linearGradient>
+                    <linearGradient id="terracottaStrata" x1="0" y1="0" x2="1" y2="0.4">
+                        <stop offset="0%" stop-color="#cfa578"/>
+                        <stop offset="55%" stop-color="#c79563"/>
+                        <stop offset="100%" stop-color="#b88352"/>
+                    </linearGradient>
+                    <linearGradient id="sandstoneLower" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#d7be96"/>
+                        <stop offset="100%" stop-color="#bfa074"/>
+                    </linearGradient>
+                    <pattern id="naturalStoneSpecks" width="44" height="44" patternUnits="userSpaceOnUse">
+                        <circle cx="8" cy="10" r="1.4" fill="#7c5836" opacity="0.22"/>
+                        <circle cx="29" cy="18" r="1.8" fill="#5e4126" opacity="0.17"/>
+                        <circle cx="17" cy="34" r="1.2" fill="#fff7e6" opacity="0.34"/>
+                        <circle cx="38" cy="36" r="1.5" fill="#9a683f" opacity="0.2"/>
+                    </pattern>
+                </defs>
+
+                <rect x="0" y="0" width="1720" height="1280" fill="url(#ochreStrata1)"/>
+
+                <path d="M-40,155 C350,95 720,215 1160,160 C1405,126 1580,175 1760,148 L1760,490 C1370,555 910,435 465,510 C225,548 65,495 -40,525 Z" fill="url(#terracottaStrata)" opacity="0.46" filter="url(#terraceShadow)"/>
+                <path d="M-40,490 C410,430 850,570 1295,500 C1505,465 1645,515 1760,495 L1760,890 C1325,955 835,830 380,910 C175,945 42,895 -40,925 Z" fill="url(#sandstoneLower)" opacity="0.58" filter="url(#terraceShadow)"/>
+                <path d="M-40,890 C450,825 940,965 1410,895 C1580,865 1690,910 1760,895 L1760,1300 L-40,1300 Z" fill="#c7a97d" opacity="0.52"/>
+
+                <rect x="0" y="0" width="1720" height="1280" fill="url(#naturalStoneSpecks)"/>
+
+                <path d="M95,122 Q380,150 640,115 T1265,144 T1620,118" stroke="#7d5b3b" stroke-width="2" fill="none" opacity="0.28"/>
+                <path d="M120,420 Q530,382 910,438 T1605,402" stroke="#6f4f32" stroke-width="2.2" fill="none" opacity="0.26"/>
+                <path d="M85,780 Q560,825 1030,758 T1640,802" stroke="#755335" stroke-width="2" fill="none" opacity="0.25"/>
+                <path d="M160,1105 Q665,1058 1165,1120 T1590,1085" stroke="#6d4d30" stroke-width="2" fill="none" opacity="0.24"/>
+
+                <g fill="#a38258" opacity="0.45">
+                    <ellipse cx="95" cy="305" rx="34" ry="14" transform="rotate(-12 95 305)"/>
+                    <ellipse cx="1615" cy="295" rx="38" ry="15" transform="rotate(14 1615 295)"/>
+                    <ellipse cx="115" cy="975" rx="40" ry="16" transform="rotate(9 115 975)"/>
+                    <ellipse cx="1605" cy="1000" rx="36" ry="14" transform="rotate(-11 1605 1000)"/>
+                </g>
+
+                <g fill="#6d8147" opacity="0.82">
+                    <circle cx="110" cy="86" r="17"/><circle cx="128" cy="93" r="13"/><circle cx="96" cy="96" r="12"/>
+                    <circle cx="1595" cy="96" r="18"/><circle cx="1615" cy="106" r="14"/>
+                    <circle cx="125" cy="1185" r="20"/><circle cx="146" cy="1195" r="15"/>
+                    <circle cx="1590" cy="1180" r="18"/><circle cx="1571" cy="1192" r="13"/>
+                </g>
+
+                <g opacity="0.72">
+                    <rect x="36" y="20" width="1648" height="16" rx="4" fill="#8f6239"/>
+                    <rect x="36" y="1244" width="1648" height="16" rx="4" fill="#8f6239"/>
+                </g>
+            </svg>
+
+            <!-- Контейнер для 31 непересекающейся точки (включая 9 пустышек) -->
+            <div id="slab-sites-container" class="absolute inset-0"></div>
+        </div>
+
+        <!-- Разовое закрываемое пояснение -->
+        <div id="first-entry-tip" class="absolute top-3 left-3 right-3 sm:right-auto z-10 bg-[#fbf7ef]/95 backdrop-blur-md border-2 border-[#d4a359] rounded-2xl px-3.5 py-2.5 shadow-lg max-w-sm">
+            <div class="flex items-center justify-between gap-2">
+                <p class="text-xs sm:text-sm text-[#4a392b] leading-snug">
+                    Перемещайте склон и нажимайте на точки породы. Нажмите на иконку цели вверху слева, чтобы перечитать задачу.
+                </p>
+                <button type="button" onclick="dismissFirstEntryTip()" class="w-7 h-7 rounded-lg bg-[#efe3cd] hover:bg-[#e2d0b0] text-xs font-bold text-[#3d2e1e] flex items-center justify-center shrink-0 cursor-pointer" title="Закрыть">✕</button>
+            </div>
+        </div>
+
+        <!-- Плавающие кнопки управления масштабом -->
+        <div class="absolute bottom-4 right-4 z-10 flex items-center gap-1.5 bg-[#fbf7ef]/95 backdrop-blur-md border-2 border-[#cbb289] rounded-2xl p-1.5 shadow-xl">
+            <button type="button" onclick="adjustZoom(-0.2)" class="w-10 h-10 rounded-xl bg-[#f2e6d0] hover:bg-[#e5d4b3] active:scale-95 text-[#3d2e1e] font-extrabold text-lg flex items-center justify-center cursor-pointer" title="Уменьшить масштаб">−</button>
+            <button type="button" onclick="resetView()" class="px-3 h-10 rounded-xl bg-[#f2e6d0] hover:bg-[#e5d4b3] active:scale-95 text-[#3d2e1e] font-bold text-xs flex flex-col items-center justify-center cursor-pointer" title="Показать весь склон">
+                <span>Обзор</span>
+                <span id="zoom-percent-label" class="text-[10px] font-semibold text-[#7d6448]">74%</span>
+            </button>
+            <button type="button" onclick="adjustZoom(0.2)" class="w-10 h-10 rounded-xl bg-[#f2e6d0] hover:bg-[#e5d4b3] active:scale-95 text-[#3d2e1e] font-extrabold text-lg flex items-center justify-center cursor-pointer" title="Увеличить масштаб">+</button>
+        </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН 3: ПОЛЕВОЙ ВЕРСТАК ОТ ПЕРВОГО ЛИЦА (5 ЭТАПОВ)        -->
+    <!-- ========================================================= -->
+    <div id="modal-workbench" class="fixed inset-0 z-30 bg-[#2b2017]/75 backdrop-blur-sm hidden items-center justify-center p-2 sm:p-4 overflow-hidden">
+        <div class="bg-[#fbf7ef] w-[98vw] sm:w-[95vw] max-w-[740px] lg:max-w-6xl max-h-[97dvh] my-auto rounded-3xl border-2 border-[#d8c3a0] shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-[#f3e7d2] border-b border-[#d8c3a0] px-3.5 sm:px-5 py-2 sm:py-2.5 flex items-center justify-between gap-2.5 shrink-0 z-10">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span id="wb-sector-tag" class="bg-[#3d2e1e] text-[#fbf7ef] text-xs sm:text-sm font-bold px-2.5 py-1 rounded-lg shrink-0">Точка #01</span>
+                    <h2 id="wb-stage-title" class="font-bold text-xs sm:text-base md:text-lg text-[#3d2e1e] leading-[1.25] whitespace-normal">Этап 1: Первичная проверка</h2>
+                </div>
+
+                <div class="hidden lg:flex items-center gap-1.5 text-xs font-semibold shrink-0">
+                    <span id="step-pill-1" class="px-2.5 py-1 rounded-full bg-[#b85a34] text-white">1. Проверка</span>
+                    <span class="text-[#b89f7d]">→</span>
+                    <span id="step-pill-2" class="px-2.5 py-1 rounded-full bg-[#e8dec8] text-[#6e5844]">2. Расчистка</span>
+                    <span class="text-[#b89f7d]">→</span>
+                    <span id="step-pill-3" class="px-2.5 py-1 rounded-full bg-[#e8dec8] text-[#6e5844]">3. Документы</span>
+                    <span class="text-[#b89f7d]">→</span>
+                    <span id="step-pill-4" class="px-2.5 py-1 rounded-full bg-[#e8dec8] text-[#6e5844]">4. Слепок</span>
+                    <span class="text-[#b89f7d]">→</span>
+                    <span id="step-pill-5" class="px-2.5 py-1 rounded-full bg-[#e8dec8] text-[#6e5844]">5. Анализ</span>
+                </div>
+
+                <button type="button" onclick="closeWorkbench()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#e8dec8] hover:bg-[#d8c29d] text-[#3d2e1e] font-bold flex items-center justify-center shrink-0 cursor-pointer" title="Вернуться к пласту">✕</button>
+            </div>
+
+            <div class="flex-1 min-h-0 flex flex-col lg:grid lg:grid-cols-12 overflow-hidden">
+                <!-- Левая панель: интерактивный квадрат породы -->
+                <div class="lg:col-span-6 bg-[#d8c7ab] relative flex flex-col items-center justify-between p-2.5 sm:p-4 border-b lg:border-b-0 lg:border-r border-[#cbb289] shrink-0 lg:min-h-0">
+                    <div class="w-full flex flex-nowrap items-center justify-between gap-2 text-xs sm:text-sm font-semibold text-[#544132] mb-1.5 shrink-0 z-10">
+                        <span class="bg-[#fbf7ef]/95 px-3 py-1 rounded-lg border border-[#bfa57e] whitespace-nowrap shrink-0">50×50 см</span>
+                        <span id="wb-surface-status" class="bg-[#fbf7ef]/95 px-3 py-1 rounded-lg border border-[#bfa57e] leading-[1.25] whitespace-normal text-right">Тонкая корка скрывает рельеф</span>
+                    </div>
+
+                    <div id="rock-closeup-box" class="relative w-[min(60vw,28vh)] h-[min(60vw,28vh)] sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-3xl bg-[#cfc0a5] border-4 border-[#b59c77] shadow-inner flex items-center justify-center overflow-hidden shrink-0 my-auto">
+                        <div id="print-reveal-svg" class="w-full h-full flex items-center justify-center pointer-events-none transition-transform duration-200"></div>
+
+                        <div id="photo-markers-overlay" class="absolute inset-0 pointer-events-none hidden z-10">
+                            <div class="absolute top-2.5 left-2.5 w-4 h-4 sm:w-5 sm:h-5 border-t-4 border-l-4 border-[#b85a34]"></div>
+                            <div class="absolute top-2.5 right-2.5 w-4 h-4 sm:w-5 sm:h-5 border-t-4 border-r-4 border-[#b85a34]"></div>
+                            <div class="absolute bottom-2.5 left-2.5 w-4 h-4 sm:w-5 sm:h-5 border-b-4 border-l-4 border-[#b85a34]"></div>
+                            <div class="absolute bottom-2.5 right-2.5 w-4 h-4 sm:w-5 sm:h-5 border-b-4 border-r-4 border-[#b85a34]"></div>
+                            <div class="absolute bottom-2 left-1/2 -translate-x-1/2 bg-[#3d2e1e]/90 text-white text-[10px] sm:text-xs px-2.5 py-0.5 rounded font-mono whitespace-nowrap">
+                                SCALE 10 CM | IN SITU
+                            </div>
+                        </div>
+
+                        <canvas id="dust-canvas" class="absolute inset-0 w-full h-full touch-none"></canvas>
+
+                        <div id="plaster-overlay" class="absolute inset-0 pointer-events-none flex items-center justify-center z-20">
+                            <span id="plaster-badge" class="opacity-0 transition-opacity duration-500 bg-[#3d2e1e]/90 text-[#fbf7ef] text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-xl shadow">
+                                Слепок застыл и снят!
+                            </span>
+                        </div>
+
+                        <div id="fp-tool-cursor" class="hidden pointer-events-none absolute -bottom-2 -right-2 drop-shadow-lg transition-transform duration-75 z-30"></div>
+                    </div>
+
+                    <div id="stage2-progress-bars" class="w-full max-w-md mt-2 hidden space-y-1.5 shrink-0">
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-bold text-[#4a392b] mb-0.5">
+                                <span>1. Снятие корки кельмой</span>
+                                <span id="crust-percent-label">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-[#bfa57e]/50 rounded-full overflow-hidden border border-[#a88d65]">
+                                <div id="crust-progress-fill" class="h-full bg-gradient-to-r from-[#b85a34] to-[#d4954a] w-0 transition-all duration-150"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs sm:text-sm font-bold text-[#4a392b] mb-0.5">
+                                <span>2. Сметание пыли широкой кистью</span>
+                                <span id="dust-percent-label">0%</span>
+                            </div>
+                            <div class="w-full h-2 bg-[#bfa57e]/50 rounded-full overflow-hidden border border-[#a88d65]">
+                                <div id="dust-progress-fill" class="h-full bg-gradient-to-r from-[#5b7b4a] to-[#7da36b] w-0 transition-all duration-150"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="stage4-progress-bar" class="w-full max-w-md mt-2 hidden shrink-0">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold text-[#4a392b] mb-0.5">
+                            <span>Заливка гипсового состава</span>
+                            <span id="pour-percent-label">0%</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-[#bfa57e]/50 rounded-full overflow-hidden border border-[#a88d65]">
+                            <div id="pour-progress-fill" class="h-full bg-gradient-to-r from-[#8a643b] to-[#d4a359] w-0 transition-all duration-150"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая панель: действия исследователя -->
+                <div class="lg:col-span-6 p-3 sm:p-4 flex-1 min-h-0 flex flex-col justify-between bg-[#fbf7ef] overflow-y-auto">
+                    <!-- Этап 1 -->
+                    <div id="panel-stage-1" class="flex-1 min-h-0 flex flex-col justify-between space-y-2.5">
+                        <div class="bg-[#f3e7d2] p-3 sm:p-3.5 rounded-2xl border border-[#d8c3a0]">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#b85a34] mb-1">Полевое наблюдение</div>
+                            <p id="stage1-clue-text" class="text-sm sm:text-base text-[#3d2e1e] leading-snug">
+                                Сквозь тонкую корку известняка проступает лёгкое углубление.
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5 shrink-0">
+                            <button type="button" onclick="chooseHypothesis('excavate')" class="w-full py-3 px-4 rounded-xl border-2 border-[#d8c3a0] hover:border-[#b85a34] bg-[#f7efe0] hover:bg-[#efe1c8] transition flex items-center justify-center gap-2 font-bold text-sm text-[#3d2e1e] shadow-sm cursor-pointer">
+                                <span id="stage1-trowel-icon" class="inline-flex items-center justify-center shrink-0"></span>
+                                <span>Начать расчистку</span>
+                            </button>
+
+                            <button type="button" onclick="chooseHypothesis('empty')" class="w-full py-3 px-4 rounded-xl border-2 border-[#d8c3a0] hover:border-[#7d6448] bg-[#f7efe0] hover:bg-[#e8decb] transition flex items-center justify-center gap-2 font-bold text-sm text-[#3d2e1e] shadow-sm cursor-pointer">
+                                <span class="text-xl leading-none shrink-0">🪨</span>
+                                <span>Отсеять</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Этап 2 -->
+                    <div id="panel-stage-2" class="hidden flex-1 min-h-0 flex flex-col justify-between space-y-2">
+                        <div class="bg-[#f3e7d2] p-2.5 sm:p-3 rounded-2xl border border-[#d8c3a0]">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#b85a34] mb-0.5">Работа в породе</div>
+                            <p class="text-xs sm:text-sm text-[#3d2e1e] leading-snug">
+                                <b>1.</b> Проведите <b>археологической кельмой</b> по квадрату, чтобы снять корку до 100%. <b>2.</b> Затем возьмите <b>широкую кисть</b> и сметите слой пыли.
+                            </p>
+                        </div>
+
+                        <div id="cleaning-phase-badge" class="text-xs sm:text-sm font-bold text-center py-2 px-3 rounded-xl bg-[#efe3cd] text-[#544132] border border-[#d8c3a0] shrink-0">
+                            Шаг 2А: Снимите корку археологической кельмой (0%)
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 shrink-0">
+                            <button type="button" id="btn-tool-scraper" onclick="selectCleaningTool('scraper')" class="p-2.5 sm:p-3 rounded-xl border-2 border-[#b85a34] bg-[#b85a34]/15 text-[#3d2e1e] flex flex-col items-center justify-center gap-1 transition cursor-pointer">
+                                <span id="icon-tool-trowel" class="flex items-center justify-center h-6"></span>
+                                <span class="font-bold text-xs sm:text-sm leading-tight">1. Кельма</span>
+                                <span id="scraper-status-sub" class="text-[11px] sm:text-xs text-[#6e5844] leading-tight">Снять корку</span>
+                            </button>
+
+                            <button type="button" id="btn-tool-brush" disabled onclick="selectCleaningTool('brush')" class="p-2.5 sm:p-3 rounded-xl border-2 border-[#d8c3a0] bg-[#ebe2d2] text-[#7c6957] flex flex-col items-center justify-center gap-1 transition cursor-not-allowed opacity-55">
+                                <span id="icon-tool-widebrush" class="flex items-center justify-center h-6"></span>
+                                <span class="font-bold text-xs sm:text-sm leading-tight">2. Кисть</span>
+                                <span id="brush-status-sub" class="text-[11px] sm:text-xs text-[#7c6957] leading-tight">Закрыто</span>
+                            </button>
+
+                            <button type="button" id="btn-stage2-next" disabled onclick="goToStage(3)" class="p-2.5 sm:p-3 rounded-xl border-2 border-[#d8c3a0] bg-[#ebe2d2] text-[#7c6957] flex flex-col items-center justify-center gap-1 transition cursor-not-allowed opacity-55">
+                                <span class="text-lg leading-none h-6 flex items-center">➡️</span>
+                                <span class="font-bold text-xs sm:text-sm leading-tight">Далее</span>
+                                <span id="stage2-next-sub" class="text-[11px] sm:text-xs text-[#7c6957] leading-tight">Очистите</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Этап 3 -->
+                    <div id="panel-stage-3" class="hidden flex-1 min-h-0 flex flex-col justify-between space-y-2">
+                        <div class="notebook-paper rounded-2xl p-3 border border-[#cbb289] relative">
+                            <div class="flex items-center justify-between border-b border-[#cbb289]/60 pb-1 mb-1.5">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#544132]">Полевой блокнот (ручка)</span>
+                                <span id="notebook-status-badge" class="text-xs font-bold px-2.5 py-0.5 rounded bg-[#e8dec8] text-[#544132]">Не заполнено</span>
+                            </div>
+                            <div id="notebook-entries" class="font-handwriting text-lg sm:text-xl text-[#2c3e50] leading-6 min-h-[68px]">
+                                <span class="text-[#8c735b] italic text-xs sm:text-sm font-sans">Нажмите «Записать замеры», чтобы внести параметры отпечатка в полевой журнал.</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5 shrink-0">
+                            <button type="button" id="btn-write-notebook" onclick="recordNotebookMeasurements()" class="p-2.5 sm:p-3 rounded-xl bg-[#3d2e1e] hover:bg-[#523f30] text-[#fbf7ef] font-bold text-xs sm:text-sm flex flex-col items-center gap-1 shadow transition cursor-pointer">
+                                <span class="text-xl leading-none">✒️</span>
+                                <span>Записать замеры</span>
+                            </button>
+
+                            <button type="button" id="btn-take-photo" onclick="takeAnglePhoto()" class="p-2.5 sm:p-3 rounded-xl bg-[#d4954a] hover:bg-[#c28238] text-[#fbf7ef] font-bold text-xs sm:text-sm flex flex-col items-center gap-1 shadow transition cursor-pointer">
+                                <span class="text-xl leading-none">📷</span>
+                                <span id="photo-btn-label">Снять ракурс (0/3)</span>
+                            </button>
+                        </div>
+
+                        <div id="stage3-photo-caption" class="text-xs sm:text-sm text-center text-[#544132] bg-[#f3e7d2] py-1.5 px-3 rounded-xl border border-[#d8c3a0] shrink-0">
+                            Сделайте 3 снимка с разных ракурсов и запишите замеры в блокнот
+                        </div>
+
+                        <button type="button" id="btn-to-stage-4" disabled onclick="goToStage(4)" class="w-full py-2.5 px-4 rounded-xl bg-[#cbb289] text-white/85 font-bold text-xs sm:text-sm transition cursor-not-allowed shrink-0">
+                            Сначала заполните блокнот и сделайте 3 снимка
+                        </button>
+                    </div>
+
+                    <!-- Этап 4 -->
+                    <div id="panel-stage-4" class="hidden flex-1 min-h-0 flex flex-col justify-between space-y-2.5">
+                        <div class="bg-[#f3e7d2] p-3 sm:p-3.5 rounded-2xl border border-[#d8c3a0]">
+                            <div class="text-xs font-bold uppercase tracking-wider text-[#b85a34] mb-1">Сохранность пласта In Situ</div>
+                            <p class="text-xs sm:text-sm text-[#3d2e1e] leading-relaxed">
+                                Вырубать скалу нельзя — пласт Вальдесевильо сохраняется на месте. Залейте формовочный гипс по периметру отпечатка, дождитесь застывания и снимите точную копию.
+                            </p>
+                        </div>
+
+                        <div id="stage4-inline-hint" class="hidden py-1.5 px-3 rounded-xl bg-[#b85a34]/15 border border-[#b85a34] text-xs sm:text-sm font-semibold text-[#6e2d16] text-center shrink-0">
+                            Сначала залейте состав и снимите слепок
+                        </div>
+
+                        <div class="space-y-2.5 shrink-0">
+                            <button type="button" id="btn-pour-plaster" onclick="handlePourButtonClick()" class="w-full py-3 px-4 rounded-xl border-2 border-[#8a643b] bg-[#f6efe2] hover:bg-[#efe1c8] text-[#3d2e1e] font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer">
+                                <svg width="24" height="24" viewBox="0 0 48 48" class="shrink-0">
+                                    <path d="M6,20 C6,34 14,40 24,40 C34,40 42,34 42,20 Z" fill="#b86b43" stroke="#6e3d23" stroke-width="2.5"/>
+                                    <ellipse cx="24" cy="20" rx="18" ry="5" fill="#f7f3eb" stroke="#6e3d23" stroke-width="2"/>
+                                    <path d="M36,21 Q44,23 45,32" stroke="#f7f3eb" stroke-width="4" stroke-linecap="round" fill="none"/>
+                                </svg>
+                                <span id="btn-pour-plaster-text">Залить состав и снять слепок</span>
+                            </button>
+
+                            <button type="button" id="btn-send-lab" onclick="handleSendToLabClick()" class="w-full py-3 px-4 rounded-xl bg-[#cbb289] text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                                Отправить слепок и записи в лабораторию →
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Этап 5 -->
+                    <div id="panel-stage-5" class="hidden flex-1 min-h-0 flex flex-col justify-between space-y-2">
+                        <div id="lab-analyzing-box" class="bg-[#232a2e] text-[#e8f1f2] rounded-2xl p-3.5 sm:p-4 border-2 border-[#4d6b73] space-y-2.5 my-auto">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-xs font-bold uppercase tracking-wider text-[#7ec4cf]">Лаборатория Энсисо</span>
+                                <span id="lab-step-counter" class="text-xs font-mono px-2.5 py-0.5 rounded bg-black/40 text-[#a8dadc]">Этап 1 / 3</span>
+                            </div>
+                            <div id="lab-timer-label" class="text-sm sm:text-base font-semibold text-white leading-snug">
+                                Шаг 1: Лазерное 3D-сканирование поверхности гипсового слепка
+                            </div>
+                            <canvas id="lab-scanner-canvas" width="420" height="76" class="w-full h-16 sm:h-20 rounded-xl bg-[#161b1e] border border-[#344952]"></canvas>
+                            <div class="grid grid-cols-3 gap-1.5 text-xs font-mono text-[#9db8be]">
+                                <div id="lab-chip-1" class="bg-[#344952] text-white p-1.5 rounded text-center font-bold">1. 3D-скан</div>
+                                <div id="lab-chip-2" class="bg-black/30 p-1.5 rounded text-center">2. Морфометрия</div>
+                                <div id="lab-chip-3" class="bg-black/30 p-1.5 rounded text-center">3. Каталог</div>
+                            </div>
+                        </div>
+
+                        <div id="lab-result-card" class="hidden flex-1 min-h-0 flex flex-col justify-between space-y-1.5">
+                            <div id="lab-verdict-banner" class="p-2.5 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center gap-2.5 shrink-0">
+                                <span id="lab-verdict-icon" class="text-xl sm:text-2xl shrink-0">🪨</span>
+                                <div class="min-w-0">
+                                    <div id="lab-verdict-title" class="leading-[1.25] whitespace-normal">Целевой объект подтверждён — засчитано в миссию!</div>
+                                    <div id="lab-verdict-sub" class="text-xs font-normal opacity-90 mt-0.5 leading-[1.25] whitespace-normal">Запись добавлена в каталог экспедиции.</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-[#f6efe2] rounded-2xl p-2.5 border border-[#d8c3a0] space-y-1.5 text-xs sm:text-sm leading-[1.3]">
+                                <div class="flex items-start justify-between gap-2 border-b border-[#d8c3a0]/60 pb-1">
+                                    <span class="text-[#6e5844] shrink-0">Группа / природа:</span>
+                                    <span id="res-group" class="font-bold text-[#3d2e1e] text-right whitespace-normal">—</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2 border-b border-[#d8c3a0]/60 pb-1">
+                                    <span class="text-[#6e5844] shrink-0">Возраст / размер:</span>
+                                    <span id="res-age" class="font-bold text-[#3d2e1e] text-right whitespace-normal">—</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2 border-b border-[#d8c3a0]/60 pb-1">
+                                    <span class="text-[#6e5844] shrink-0">Темп движения:</span>
+                                    <span id="res-pace" class="font-bold text-[#3d2e1e] text-right whitespace-normal">—</span>
+                                </div>
+                                <div class="flex items-start justify-between gap-2">
+                                    <span class="text-[#6e5844] shrink-0">Характер группы:</span>
+                                    <span id="res-social" class="font-bold text-[#3d2e1e] text-right whitespace-normal">—</span>
+                                </div>
+                            </div>
+
+                            <p id="res-note" class="text-xs sm:text-sm text-[#544132] italic bg-[#efe5d3] p-2 rounded-xl border border-[#d8c3a0] leading-[1.3] whitespace-normal">
+                                Комментарий палеонтолога
+                            </p>
+
+                            <button type="button" id="btn-finish-site" onclick="finishSiteAndClose()" class="w-full py-2.5 px-3.5 rounded-xl bg-[#3d2e1e] hover:bg-[#523f30] text-[#fbf7ef] font-bold text-xs sm:text-sm shadow transition cursor-pointer shrink-0">
+                                Вернуться на пласт
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО: ОПИСАНИЕ ТЕКУЩЕЙ МИССИИ                    -->
+    <!-- ========================================================= -->
+    <div id="modal-mission-info" class="fixed inset-0 z-40 bg-[#2b2017]/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#fbf7ef] w-full max-w-md rounded-3xl border-2 border-[#d8c3a0] shadow-2xl overflow-hidden">
+            <div class="bg-[#f3e7d2] px-5 py-3.5 border-b border-[#d8c3a0] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span id="mi-icon" class="text-2xl">🦖</span>
+                    <div>
+                        <div class="text-[11px] font-bold uppercase tracking-wider text-[#8c735b]">Участок Вальдесевильо • Ла-Риоха</div>
+                        <h2 id="mi-title" class="font-bold text-base text-[#3d2e1e]">Охота на тероподов</h2>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMissionInfoModal()" class="w-9 h-9 rounded-xl bg-[#e8dec8] hover:bg-[#d8c29d] text-[#3d2e1e] font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div class="p-5 space-y-3 text-xs sm:text-sm text-[#3d2e1e] leading-relaxed">
+                <div class="bg-[#f6efe2] p-3.5 rounded-2xl border border-[#d8c3a0]">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#b85a34] mb-1">Какие следы нужно найти (5 шт.)</div>
+                    <p id="mi-cues">Описание признаков целевых следов...</p>
+                </div>
+                <p class="text-xs text-[#544132]">
+                    <b>Контекст:</b> Окаменелые известняковые плиты Вальдесевильо вблизи Энсисо (Испания) сформировались около 125 миллионов лет назад в нижнем мелу на берегу мелководной лагуны. Все следы изучаются строго <i>in situ</i> с помощью гипсовых слепков.
+                </p>
+                <button type="button" onclick="closeMissionInfoModal()" class="w-full py-2.5 px-4 rounded-xl bg-[#3d2e1e] hover:bg-[#523f30] text-[#fbf7ef] font-bold text-xs sm:text-sm transition cursor-pointer">
+                    Понятно, вернуться к осмотру склона
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО: ПОЛЕВОЙ ЖУРНАЛ / КАТАЛОГ НАХОДОК          -->
+    <!-- ========================================================= -->
+    <div id="modal-journal" class="fixed inset-0 z-40 bg-[#2b2017]/75 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#fbf7ef] w-full max-w-2xl max-h-[85vh] rounded-3xl border-2 border-[#d8c3a0] shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-[#f3e7d2] px-5 py-3.5 border-b border-[#d8c3a0] flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">📓</span>
+                    <h2 class="font-bold text-base sm:text-lg text-[#3d2e1e]">Научный каталог экспедиции</h2>
+                </div>
+                <button type="button" onclick="closeJournalModal()" class="w-9 h-9 rounded-xl bg-[#e8dec8] hover:bg-[#d8c29d] text-[#3d2e1e] font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="journal-list" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1">
+                <p class="text-sm text-[#6e5844] text-center py-8">Пока ни один слепок не внесён в научный каталог.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ЭКРАН ПОБЕДЫ / ИТОГОВ ЭКСПЕДИЦИИ                          -->
+    <!-- ========================================================= -->
+    <div id="modal-victory" class="fixed inset-0 z-50 bg-[#2b2017]/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-6">
+        <div class="bg-[#fbf7ef] w-full max-w-xl rounded-3xl border-2 border-[#d4a359] shadow-2xl overflow-hidden text-center">
+            <div class="bg-gradient-to-r from-[#5b7b4a] to-[#74995f] p-5 sm:p-6 text-white">
+                <div class="text-4xl mb-2">🏆</div>
+                <h2 class="text-xl sm:text-2xl font-extrabold font-serif-journal">Миссия в Вальдесевильо выполнена!</h2>
+                <p id="victory-subtitle" class="text-xs sm:text-sm text-white/90 mt-1">Все 5 целевых отпечатков подтверждены лабораторией Энсисо.</p>
+            </div>
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="grid grid-cols-3 gap-2.5 sm:gap-3 text-center">
+                    <div class="bg-[#f3e7d2] p-3 rounded-2xl border border-[#d8c3a0]">
+                        <div id="stat-targets" class="text-lg sm:text-xl font-extrabold text-[#5b7b4a]">5 / 5</div>
+                        <div class="text-[11px] font-semibold text-[#6e5844]">Целевых следов</div>
+                    </div>
+                    <div class="bg-[#f3e7d2] p-3 rounded-2xl border border-[#d8c3a0]">
+                        <div id="stat-side" class="text-lg sm:text-xl font-extrabold text-[#b85a34]">0</div>
+                        <div class="text-[11px] font-semibold text-[#6e5844]">В общем архиве</div>
+                    </div>
+                    <div class="bg-[#f3e7d2] p-3 rounded-2xl border border-[#d8c3a0]">
+                        <div id="stat-fauna" class="text-lg sm:text-xl font-extrabold text-[#3f767c]">0</div>
+                        <div class="text-[11px] font-semibold text-[#6e5844]">Иная фауна и курьёзы</div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-[#544132] leading-relaxed">
+                    Все исследованные следы остались нетронутыми в скальном пласте <i>in situ</i>, а снятые вами слепки пополнили экспозицию Палеонтологического центра Энсисо.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <button type="button" onclick="openAchievementsModal()" class="py-3 px-4 rounded-xl bg-[#3d2e1e] hover:bg-[#523f30] text-[#fbf7ef] font-bold text-xs sm:text-sm transition cursor-pointer">
+                        🏆 Достижения (<span id="victory-ach-count">0/10</span>)
+                    </button>
+                    <button type="button" onclick="restartSameGoalShuffled()" class="flex-1 py-3 px-4 rounded-xl bg-[#f2e6d0] hover:bg-[#e5d4b3] border border-[#cbb289] text-[#3d2e1e] font-bold text-xs sm:text-sm transition cursor-pointer">
+                        🔀 Перемешать и повторить
+                    </button>
+                    <button type="button" onclick="returnToStartScreen()" class="flex-1 py-3 px-4 rounded-xl bg-[#b85a34] hover:bg-[#a04d2e] text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                        🎯 Выбрать другую цель
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО: ДОСТИЖЕНИЯ ЭКСПЕДИЦИИ                       -->
+    <!-- ========================================================= -->
+    <div id="modal-achievements" class="fixed inset-0 z-[60] bg-[#2b2017]/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#fbf7ef] w-full max-w-2xl max-h-[88vh] rounded-3xl border-2 border-[#d4a359] shadow-2xl flex flex-col overflow-hidden">
+            <div class="bg-gradient-to-r from-[#3d2e1e] to-[#574231] text-[#fbf7ef] px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">🏆</span>
+                    <div>
+                        <h2 class="font-bold text-base sm:text-lg">Полевые достижения экспедиции</h2>
+                        <p id="ach-modal-subtitle" class="text-xs text-[#fbf7ef]/80">Открыто 0 из 10 достижений</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeAchievementsModal()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div id="achievements-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- МОДАЛЬНОЕ ОКНО: ПОДТВЕРЖДЕНИЕ СБРОСА / ВЫХОДА               -->
+    <!-- ========================================================= -->
+    <div id="modal-confirm-action" class="fixed inset-0 z-[65] bg-[#2b2017]/80 backdrop-blur-sm hidden items-center justify-center p-3 sm:p-5">
+        <div class="bg-[#fbf7ef] w-full max-w-md rounded-3xl border-2 border-[#d4a359] shadow-2xl overflow-hidden">
+            <div class="bg-[#f3e7d2] px-5 py-3.5 border-b border-[#d8c3a0] flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-2xl">⚠️</span>
+                    <h2 id="confirm-modal-title" class="font-bold text-base text-[#3d2e1e]">Подтвердите действие</h2>
+                </div>
+                <button type="button" onclick="closeConfirmModal()" class="w-9 h-9 rounded-xl bg-[#e8dec8] hover:bg-[#d8c29d] text-[#3d2e1e] font-bold flex items-center justify-center cursor-pointer">✕</button>
+            </div>
+            <div class="p-5 space-y-4">
+                <p id="confirm-modal-text" class="text-xs sm:text-sm text-[#4a392b] leading-relaxed">
+                    Вы действительно хотите сбросить текущий прогресс на пласте?
+                </p>
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <button type="button" onclick="closeConfirmModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#f2e6d0] hover:bg-[#e5d4b3] border border-[#cbb289] text-[#3d2e1e] font-bold text-xs sm:text-sm transition cursor-pointer">
+                        Отмена
+                    </button>
+                    <button type="button" id="confirm-modal-accept-btn" onclick="executeConfirmedAction()" class="flex-1 py-2.5 px-4 rounded-xl bg-[#b85a34] hover:bg-[#a04d2e] text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer">
+                        Да, продолжить
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* ============================================================================
+           КАСТОМНЫЕ ВЕКТОРНЫЕ ИКОНКИ ИНСТРУМЕНТОВ (БЕЗ КРЕСТОВ И РАМОК)
+           ============================================================================ */
+        function getTrowelSVG(size = 24) {
+            const uid = 'tw_' + Math.random().toString(36).slice(2, 7);
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" style="filter: drop-shadow(0 2px 2.5px rgba(45,30,15,0.28));">
+                    <defs>
+                        <linearGradient id="${uid}_wood" x1="6" y1="42" x2="21" y2="27" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#6b3e1d"/>
+                            <stop offset="45%" stop-color="#a86838"/>
+                            <stop offset="80%" stop-color="#cf8b54"/>
+                            <stop offset="100%" stop-color="#875029"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_ferrule" x1="16" y1="30" x2="21" y2="25" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#b8893a"/>
+                            <stop offset="50%" stop-color="#f2cf7e"/>
+                            <stop offset="100%" stop-color="#966c28"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_neck" x1="19" y1="29" x2="26" y2="22" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#636e78"/>
+                            <stop offset="50%" stop-color="#b4c0cc"/>
+                            <stop offset="100%" stop-color="#4e5861"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_bladeL" x1="20" y1="22" x2="42" y2="9" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#aeb9c4"/>
+                            <stop offset="55%" stop-color="#e3ebf2"/>
+                            <stop offset="100%" stop-color="#c3ced9"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_bladeR" x1="25" y1="24" x2="41" y2="11" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#7c8791"/>
+                            <stop offset="60%" stop-color="#9aa6b2"/>
+                            <stop offset="100%" stop-color="#68737d"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M7.5 36.5 C5.8 38.2 6.2 40.6 7.8 41.8 C9.4 43 11.8 42.6 13.5 40.9 L20.5 32.5 L15.5 27.5 L7.5 36.5 Z" fill="url(#${uid}_wood)"/>
+                    <path d="M9.2 36.8 L16.2 29.4" stroke="#f5c69c" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M15.2 27.2 L20.8 32.8 L22.6 31.0 L17.0 25.4 Z" fill="url(#${uid}_ferrule)"/>
+                    <path d="M19.4 28.6 L23.5 24.5 L26.2 26.8" stroke="url(#${uid}_neck)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M20.5 22.8 L42.2 8.8 L26.2 26.2 Z" fill="url(#${uid}_bladeL)"/>
+                    <path d="M26.2 26.2 L42.2 8.8 L32.2 33.4 Z" fill="url(#${uid}_bladeR)"/>
+                    <path d="M22.2 22.4 L40.5 10.2" stroke="#ffffff" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+                </svg>
+            `;
+        }
+
+        function getWideBrushSVG(size = 24) {
+            const uid = 'wb_' + Math.random().toString(36).slice(2, 7);
+            return `
+                <svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" style="filter: drop-shadow(0 2px 2.5px rgba(45,30,15,0.28));">
+                    <defs>
+                        <linearGradient id="${uid}_handle" x1="17" y1="5" x2="31" y2="18" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#c9854f"/>
+                            <stop offset="45%" stop-color="#9e6032"/>
+                            <stop offset="100%" stop-color="#6b3d1c"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_band" x1="13" y1="18" x2="35" y2="24" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#9aa5b0"/>
+                            <stop offset="40%" stop-color="#e3ebf2"/>
+                            <stop offset="75%" stop-color="#8b96a1"/>
+                            <stop offset="100%" stop-color="#5c6670"/>
+                        </linearGradient>
+                        <linearGradient id="${uid}_bristles" x1="10" y1="24" x2="38" y2="43" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#f7d58b"/>
+                            <stop offset="45%" stop-color="#e0ae58"/>
+                            <stop offset="100%" stop-color="#b58032"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M20.5 5.5 C20.5 4.2 27.5 4.2 27.5 5.5 L29.5 18.5 H18.5 L20.5 5.5 Z" fill="url(#${uid}_handle)"/>
+                    <circle cx="24" cy="8.5" r="1.4" fill="#f6efe2" opacity="0.85"/>
+                    <path d="M21.4 11.5 L20.6 17" stroke="#ebb98a" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+                    <rect x="13.5" y="18" width="21" height="6.2" rx="2.2" fill="url(#${uid}_band)"/>
+                    <line x1="14.5" y1="21.1" x2="33.5" y2="21.1" stroke="#64707a" stroke-width="1" opacity="0.55"/>
+                    <path d="M11.5 24 H36.5 L38.5 40.5 C38.7 42.2 37.3 43.2 35.6 43.2 H12.4 C10.7 43.2 9.3 42.2 9.5 40.5 L11.5 24 Z" fill="url(#${uid}_bristles)"/>
+                    <path d="M15.5 24.5 L14.5 42.5 M20 24.5 L19.5 42.5 M24 24.5 V42.5 M28 24.5 L28.5 42.5 M32.5 24.5 L33.5 42.5" stroke="#9e6d27" stroke-width="1.3" stroke-linecap="round" opacity="0.48"/>
+                    <path d="M13 26.5 H35" stroke="#fff3d1" stroke-width="1.5" stroke-linecap="round" opacity="0.65"/>
+                </svg>
+            `;
+        }
+
+        /* ============================================================================
+           ЗВУКОВОЙ СИНТЕЗАТОР (Web Audio API)
+           ============================================================================ */
+        const SoundFX = (() => {
+            let ctx = null;
+            let muted = false;
+            let unlocked = false;
+
+            function getContext() {
+                if (muted) return null;
+                try {
+                    if (!ctx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (AudioCtx) ctx = new AudioCtx();
+                    }
+                    if (!ctx) return null;
+                    if (ctx.state === 'suspended') {
+                        ctx.resume().catch(() => {});
+                    }
+                    if (!unlocked && ctx.state === 'running') {
+                        const warmBuf = ctx.createBuffer(1, 1, 22050);
+                        const warmSrc = ctx.createBufferSource();
+                        warmSrc.buffer = warmBuf;
+                        warmSrc.connect(ctx.destination);
+                        warmSrc.start(0);
+                        unlocked = true;
+                    }
+                } catch (e) {}
+                return ctx;
+            }
+
+            function bindGlobalUnlock() {
+                const unlockHandler = () => {
+                    getContext();
+                    if (ctx && ctx.state === 'running' && unlocked) {
+                        ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(ev => {
+                            window.removeEventListener(ev, unlockHandler, true);
+                        });
+                    }
+                };
+                ['touchstart', 'pointerdown', 'click', 'keydown'].forEach(ev => {
+                    window.addEventListener(ev, unlockHandler, { capture: true, passive: true });
+                });
+            }
+            bindGlobalUnlock();
+
+            return {
+                unlock() { getContext(); },
+                isMuted() { return muted; },
+                toggleMute() {
+                    muted = !muted;
+                    if (!muted) getContext();
+                    return muted;
+                },
+
+                // Зернистое шуршание сухой известняковой корки под кельмой без металлического звона
+                trowel() {
+                    const c = getContext();
+                    if (!c) return;
+                    const now = c.currentTime;
+                    const dur = 0.17;
+                    const bufLen = Math.floor(c.sampleRate * dur);
+                    const buf = c.createBuffer(1, bufLen, c.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < bufLen; i++) {
+                        const t = i / bufLen;
+                        const crumb = 0.65 + 0.35 * Math.sin(t * 42 + Math.random() * 1.1);
+                        const env = Math.sin(t * Math.PI) * crumb;
+                        d[i] = (Math.random() * 2 - 1) * env;
+                    }
+                    const scrape = c.createBufferSource();
+                    scrape.buffer = buf;
+
+                    const bp = c.createBiquadFilter();
+                    bp.type = 'bandpass';
+                    bp.frequency.setValueAtTime(1020 + Math.random() * 160, now);
+                    bp.frequency.linearRampToValueAtTime(1320 + Math.random() * 140, now + dur);
+                    bp.Q.value = 1.15;
+
+                    const sGain = c.createGain();
+                    sGain.gain.setValueAtTime(0.24, now);
+                    sGain.gain.exponentialRampToValueAtTime(0.008, now + dur);
+                    scrape.connect(bp);
+                    bp.connect(sGain);
+                    sGain.connect(c.destination);
+                    scrape.start(now);
+                },
+
+                // Чёткое смахивание пыли широкой кистью
+                brush() {
+                    const c = getContext();
+                    if (!c) return;
+                    const now = c.currentTime;
+                    const dur = 0.16;
+                    const bufLen = Math.floor(c.sampleRate * dur);
+                    const buf = c.createBuffer(1, bufLen, c.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < bufLen; i++) {
+                        const env = Math.sin((i / bufLen) * Math.PI);
+                        d[i] = (Math.random() * 2 - 1) * env;
+                    }
+                    const noise = c.createBufferSource();
+                    noise.buffer = buf;
+
+                    const filter = c.createBiquadFilter();
+                    filter.type = 'bandpass';
+                    filter.frequency.setValueAtTime(2450 + Math.random() * 350, now);
+                    filter.Q.value = 1.0;
+
+                    const gain = c.createGain();
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.008, now + dur);
+
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(c.destination);
+                    noise.start(now);
+                },
+
+                // Неторопливые штрихи ручки по бумаге с естественными паузами
+                write() {
+                    const c = getContext();
+                    if (!c) return;
+                    const strokes = [
+                        { delay: 0.00, dur: 0.34, freq: 1180 },
+                        { delay: 0.44, dur: 0.38, freq: 1290 },
+                        { delay: 0.94, dur: 0.32, freq: 1210 }
+                    ];
+                    strokes.forEach((st) => {
+                        const now = c.currentTime + st.delay;
+                        const bufLen = Math.floor(c.sampleRate * st.dur);
+                        const buf = c.createBuffer(1, bufLen, c.sampleRate);
+                        const d = buf.getChannelData(0);
+                        for (let i = 0; i < bufLen; i++) {
+                            const t = i / bufLen;
+                            const env = Math.sin(t * Math.PI) * (0.82 + 0.18 * Math.sin(t * 14));
+                            d[i] = (Math.random() * 2 - 1) * env;
+                        }
+                        const noise = c.createBufferSource();
+                        noise.buffer = buf;
+
+                        const bp = c.createBiquadFilter();
+                        bp.type = 'bandpass';
+                        bp.frequency.setValueAtTime(st.freq, now);
+                        bp.frequency.linearRampToValueAtTime(st.freq + 140, now + st.dur);
+                        bp.Q.value = 1.1;
+
+                        const gain = c.createGain();
+                        gain.gain.setValueAtTime(0.2, now);
+                        gain.gain.exponentialRampToValueAtTime(0.006, now + st.dur);
+
+                        noise.connect(bp);
+                        bp.connect(gain);
+                        gain.connect(c.destination);
+                        noise.start(now);
+                    });
+                },
+
+                // Чёткий механический звук затвора фотоаппарата
+                shutter() {
+                    const c = getContext();
+                    if (!c) return;
+                    const now = c.currentTime;
+
+                    const buf1Len = Math.floor(c.sampleRate * 0.032);
+                    const buf1 = c.createBuffer(1, buf1Len, c.sampleRate);
+                    const d1 = buf1.getChannelData(0);
+                    for (let i = 0; i < buf1Len; i++) {
+                        const env = Math.pow(1 - i / buf1Len, 1.5);
+                        d1[i] = (Math.random() * 2 - 1) * env;
+                    }
+                    const src1 = c.createBufferSource();
+                    src1.buffer = buf1;
+                    const bp1 = c.createBiquadFilter();
+                    bp1.type = 'bandpass';
+                    bp1.frequency.value = 1750;
+                    bp1.Q.value = 1.2;
+                    const g1 = c.createGain();
+                    g1.gain.setValueAtTime(0.42, now);
+                    g1.gain.exponentialRampToValueAtTime(0.008, now + 0.032);
+                    src1.connect(bp1); bp1.connect(g1); g1.connect(c.destination);
+                    src1.start(now);
+
+                    const t2 = now + 0.065;
+                    const buf2Len = Math.floor(c.sampleRate * 0.038);
+                    const buf2 = c.createBuffer(1, buf2Len, c.sampleRate);
+                    const d2 = buf2.getChannelData(0);
+                    for (let i = 0; i < buf2Len; i++) {
+                        const env = Math.pow(1 - i / buf2Len, 1.4);
+                        d2[i] = (Math.random() * 2 - 1) * env;
+                    }
+                    const src2 = c.createBufferSource();
+                    src2.buffer = buf2;
+                    const bp2 = c.createBiquadFilter();
+                    bp2.type = 'bandpass';
+                    bp2.frequency.value = 1350;
+                    bp2.Q.value = 1.1;
+                    const g2 = c.createGain();
+                    g2.gain.setValueAtTime(0.36, t2);
+                    g2.gain.exponentialRampToValueAtTime(0.008, t2 + 0.038);
+                    src2.connect(bp2); bp2.connect(g2); g2.connect(c.destination);
+                    src2.start(t2);
+                },
+
+                // Плавное вязкое переливание гипсового раствора без резких ударов
+                pour() {
+                    const c = getContext();
+                    if (!c) return;
+                    const now = c.currentTime;
+                    const dur = 0.28;
+                    const bufLen = Math.floor(c.sampleRate * dur);
+                    const buf = c.createBuffer(1, bufLen, c.sampleRate);
+                    const d = buf.getChannelData(0);
+                    for (let i = 0; i < bufLen; i++) {
+                        const t = i / bufLen;
+                        const env = Math.sin(t * Math.PI);
+                        d[i] = (Math.random() * 2 - 1) * env;
+                    }
+                    const noise = c.createBufferSource();
+                    noise.buffer = buf;
+
+                    const lp = c.createBiquadFilter();
+                    lp.type = 'lowpass';
+                    lp.frequency.setValueAtTime(280 + Math.random() * 40, now);
+                    lp.frequency.linearRampToValueAtTime(195, now + dur);
+                    lp.Q.value = 0.75;
+
+                    const gain = c.createGain();
+                    gain.gain.setValueAtTime(0.24, now);
+                    gain.gain.exponentialRampToValueAtTime(0.006, now + dur);
+
+                    noise.connect(lp);
+                    lp.connect(gain);
+                    gain.connect(c.destination);
+                    noise.start(now);
+                },
+
+                labTick() {
+                    const c = getContext();
+                    if (!c) return;
+                    const now = c.currentTime;
+                    const osc = c.createOscillator();
+                    const gain = c.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(587.33, now);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.002, now + 0.14);
+                    osc.connect(gain);
+                    gain.connect(c.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                },
+
+                success() {
+                    const c = getContext();
+                    if (!c) return;
+                    [523.25, 659.25, 783.99].forEach((freq, i) => {
+                        const now = c.currentTime + i * 0.1;
+                        const osc = c.createOscillator();
+                        const gain = c.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.002, now + 0.34);
+                        osc.connect(gain);
+                        gain.connect(c.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.34);
+                    });
+                },
+
+                neutral() {
+                    const c = getContext();
+                    if (!c) return;
+                    const now = c.currentTime;
+                    const osc = c.createOscillator();
+                    const gain = c.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(410, now);
+                    osc.frequency.linearRampToValueAtTime(330, now + 0.24);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.002, now + 0.24);
+                    osc.connect(gain);
+                    gain.connect(c.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                }
+            };
+        })();
+
+        function toggleSound() {
+            const isMuted = SoundFX.toggleMute();
+            document.getElementById('btn-sound-toggle').textContent = isMuted ? '🔇' : '🔊';
+        }
+
+        /* ============================================================================
+           СИСТЕМА 10 ДОСТИЖЕНИЙ (localStorage)
+           ============================================================================ */
+        const ACHIEVEMENTS_DEF = [
+            { id: 'mission_theropod', icon: '🦖', title: 'Следопыт хищников', desc: 'Завершите миссию «Охота на тероподов».' },
+            { id: 'mission_iguanodont', icon: '🌿', title: 'Тропой стада', desc: 'Завершите миссию «Маршрут игуанодонтов».' },
+            { id: 'mission_sauropod', icon: '🦕', title: 'По следам титанов', desc: 'Завершите миссию «Тропа гигантов-зауроподов».' },
+            { id: 'mission_random', icon: '🎲', title: 'Полевая рулетка', desc: 'Завершите миссию в режиме «Случайная цель».' },
+            { id: 'master_valdecevillo', icon: '👑', title: 'Мастер Вальдесевильо', desc: 'Пройдите все три основные экспедиционные миссии.' },
+            { id: 'sharp_eye_decoys', icon: '👁️', title: 'Зоркий глаз', desc: 'Безошибочно отсейте 5 природных «пустышек» до расчистки (накопительно).' },
+            { id: 'archive_keeper', icon: '📂', title: 'Хранитель архива', desc: 'Внесите в общий научный каталог 5 нецелевых следов динозавров (накопительно).' },
+            { id: 'mesozoic_fauna', icon: '🐊', title: 'Знаток мезозойской фауны', desc: 'Зафиксируйте в лаборатории отпечатки древней не-динозавровой фауны (крокодила, черепахи или птерозавра).' },
+            { id: 'camp_detective', icon: '🥾', title: 'Детектив лагеря', desc: 'Обнаружьте и изучите оба курьёза экспедиции (ботинок стажёра Педро и следы пса Чичо).' },
+            { id: 'flawless_fieldwork', icon: '💎', title: 'Идеальная полевая работа', desc: 'Завершите любую миссию без единой ошибочной гипотезы (не приняв пустышку или курьёз за динозавра).' }
+        ];
+
+        const STORAGE_KEY = 'valdecevillo_paleo_progress_v4';
+
+        function loadAchievementData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    return {
+                        unlocked: parsed.unlocked || {},
+                        decoysSkippedCorrectly: parsed.decoysSkippedCorrectly || 0,
+                        nonTargetDinosArchived: parsed.nonTargetDinosArchived || 0,
+                        faunaLogged: parsed.faunaLogged || 0,
+                        foundBoot: !!parsed.foundBoot,
+                        foundDog: !!parsed.foundDog
+                    };
+                }
+            } catch (e) {}
+            return {
+                unlocked: {},
+                decoysSkippedCorrectly: 0,
+                nonTargetDinosArchived: 0,
+                faunaLogged: 0,
+                foundBoot: false,
+                foundDog: false
+            };
+        }
+
+        function saveAchievementData(data) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            } catch (e) {}
+        }
+
+        let achProgress = loadAchievementData();
+        let pendingConfirmAction = null;
+
+        function openConfirmModal(title, text, acceptLabel, onAccept) {
+            pendingConfirmAction = onAccept;
+            document.getElementById('confirm-modal-title').textContent = title;
+            document.getElementById('confirm-modal-text').textContent = text;
+            document.getElementById('confirm-modal-accept-btn').textContent = acceptLabel || 'Да, продолжить';
+            const modal = document.getElementById('modal-confirm-action');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            pendingConfirmAction = null;
+            const modal = document.getElementById('modal-confirm-action');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeConfirmedAction() {
+            const action = pendingConfirmAction;
+            closeConfirmModal();
+            if (typeof action === 'function') {
+                action();
+            }
+        }
+
+        function recordDecoyDiscovery(site) {
+            if (!site || site.category !== 'false_positive' || site.decoyCounted) return;
+            site.decoyCounted = true;
+            achProgress.decoysSkippedCorrectly = (achProgress.decoysSkippedCorrectly || 0) + 1;
+            if (achProgress.decoysSkippedCorrectly >= 5) {
+                unlockAchievement('sharp_eye_decoys');
+            }
+            saveAchievementData(achProgress);
+            updateAchievementBadges();
+        }
+
+        function unlockAchievement(id) {
+            if (achProgress.unlocked[id]) return;
+            const def = ACHIEVEMENTS_DEF.find(a => a.id === id);
+            if (!def) return;
+            achProgress.unlocked[id] = true;
+            saveAchievementData(achProgress);
+            updateAchievementBadges();
+            SoundFX.success();
+        }
+
+        function updateAchievementBadges() {
+            const count = Object.keys(achProgress.unlocked).length;
+            const label = `${count}/10`;
+            const s1 = document.getElementById('start-ach-badge');
+            const s2 = document.getElementById('hud-ach-count');
+            const s3 = document.getElementById('victory-ach-count');
+            if (s1) s1.textContent = label;
+            if (s2) s2.textContent = label;
+            if (s3) s3.textContent = label;
+        }
+
+        function openAchievementsModal() {
+            const unlockedCount = Object.keys(achProgress.unlocked).length;
+            document.getElementById('ach-modal-subtitle').textContent = `Открыто ${unlockedCount} из 10 достижений`;
+            const grid = document.getElementById('achievements-grid');
+            grid.innerHTML = ACHIEVEMENTS_DEF.map(a => {
+                const isUnlocked = !!achProgress.unlocked[a.id];
+                let extraProgress = '';
+                if (!isUnlocked && a.id === 'sharp_eye_decoys') {
+                    extraProgress = `<div class="text-[11px] font-bold text-[#8a643b] mt-1">Прогресс: ${Math.min(5, achProgress.decoysSkippedCorrectly)} / 5</div>`;
+                } else if (!isUnlocked && a.id === 'archive_keeper') {
+                    extraProgress = `<div class="text-[11px] font-bold text-[#8a643b] mt-1">Прогресс: ${Math.min(5, achProgress.nonTargetDinosArchived)} / 5</div>`;
+                } else if (!isUnlocked && a.id === 'camp_detective') {
+                    const foundCount = (achProgress.foundBoot ? 1 : 0) + (achProgress.foundDog ? 1 : 0);
+                    extraProgress = `<div class="text-[11px] font-bold text-[#8a643b] mt-1">Найдено: ${foundCount} / 2</div>`;
+                }
+
+                return `
+                    <div class="rounded-2xl p-3.5 border-2 ${isUnlocked ? 'border-[#5b7b4a] bg-[#f1f6ec]' : 'border-[#d8c3a0] bg-[#f5ede0] opacity-75'} flex items-start gap-3">
+                        <div class="w-11 h-11 rounded-xl ${isUnlocked ? 'bg-[#5b7b4a]/20' : 'bg-[#dfd2bc] grayscale'} flex items-center justify-center text-2xl shrink-0">
+                            ${a.icon}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center justify-between gap-1">
+                                <span class="font-bold text-xs sm:text-sm text-[#3d2e1e]">${a.title}</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isUnlocked ? 'bg-[#5b7b4a] text-white' : 'bg-[#dfd2bc] text-[#6e5844]'} shrink-0">
+                                    ${isUnlocked ? 'Открыто' : 'Закрыто'}
+                                </span>
+                            </div>
+                            <p class="text-xs text-[#544132] mt-1 leading-snug">${a.desc}</p>
+                            ${extraProgress}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const modal = document.getElementById('modal-achievements');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAchievementsModal() {
+            const modal = document.getElementById('modal-achievements');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ============================================================================
+           ДАННЫЕ МИССИЙ И ОБРАЗЦОВ (31 ТОЧКА, ВКЛЮЧАЯ 9 ПУСТЫШЕК)
+           ============================================================================ */
+        const MISSIONS = {
+            theropod: {
+                id: 'theropod',
+                title: 'Охота на тероподов',
+                icon: '🦖',
+                color: '#b85a34',
+                targetCategory: 'theropod',
+                cues: 'Ищите вытянутые трёхпалые отпечатки двуногих хищных динозавров с длинным средним пальцем, острыми следами когтей и выраженной узкой пяткой.'
+            },
+            iguanodont: {
+                id: 'iguanodont',
+                title: 'Маршрут игуанодонтов',
+                icon: '🌿',
+                color: '#5b7b4a',
+                targetCategory: 'iguanodont',
+                cues: 'Ищите широкие массивные отпечатки травоядных орнитопод с тремя короткими тупыми пальцами-«копытцами» и широкой округлой пяткой.'
+            },
+            sauropod: {
+                id: 'sauropod',
+                title: 'Тропа гигантов-зауроподов',
+                icon: '🦕',
+                color: '#8a643b',
+                targetCategory: 'sauropod',
+                cues: 'Ищите колоссальные глубокие овально-округлые отпечатки задних конечностей с мощными валиками выдавленного ила по краям (до 70–82 см).'
+            }
+        };
+
+        const SPECIMEN_POOLS = {
+            theropod: [
+                {
+                    category: 'theropod',
+                    visualType: 'theropod',
+                    clue: 'Участок плотного известняка с продольным перепадом глубины в центральной части.',
+                    lengthCm: 42, widthCm: 29, depthCm: 6.5, strideCm: 148, compassDir: 'ЮВ',
+                    groupName: 'Крупный хищный теропод',
+                    ageSize: 'Взрослая особь (~42 см)',
+                    pace: 'Уверенный быстрый шаг',
+                    social: 'Одиночный охотник',
+                    note: 'Классический трёхпалый отпечаток из Вальдесевильо с длинным средним пальцем и заострённой пяткой.'
+                },
+                {
+                    category: 'theropod',
+                    visualType: 'theropod',
+                    clue: 'Слоистый песчаник с узким продольным углублением; порода вокруг слегка уплотнена.',
+                    lengthCm: 38, widthCm: 25, depthCm: 5.8, strideCm: 185, compassDir: 'ВЮВ',
+                    groupName: 'Хищный теропод (аллозавроид)',
+                    ageSize: 'Взрослая особь (~38 см)',
+                    pace: 'Передвигался бегом (длинный шаг)',
+                    social: 'Одиночная особь',
+                    note: 'Большое расстояние между последовательными отпечатками указывает на ускорение по влажному берегу.'
+                },
+                {
+                    category: 'theropod',
+                    visualType: 'theropod',
+                    clue: 'Небольшое рельефное углубление на стыке двух слоёв известняка.',
+                    lengthCm: 24, widthCm: 17, depthCm: 3.9, strideCm: 96, compassDir: 'ЮЮЗ',
+                    groupName: 'Средний теропод',
+                    ageSize: 'Молодая особь (~24 см)',
+                    pace: 'Спокойный выслеживающий шаг',
+                    social: 'Прошёл позже основной группы',
+                    note: 'Отпечаток пересекает более старые следы орнитопод — животные проходили здесь в разное время.'
+                },
+                {
+                    category: 'theropod',
+                    visualType: 'theropod',
+                    clue: 'Глубокая выемка в карбонатной породе с приподнятым бортиком с одной стороны.',
+                    lengthCm: 44, widthCm: 31, depthCm: 7.2, strideCm: 132, compassDir: 'ЮВ',
+                    groupName: 'Крупный теропод Вальдесевильо',
+                    ageSize: 'Крупная взрослая особь (~44 см)',
+                    pace: 'Неторопливый тяжёлый шаг',
+                    social: 'Одиночная особь',
+                    note: 'Один из самых глубоких хищных следов сектора: грунт был вязким после отлива лагуны.'
+                },
+                {
+                    category: 'theropod',
+                    visualType: 'theropod',
+                    clue: 'Сглаженный участок светлого известняка с едва заметной асимметричной впадиной.',
+                    lengthCm: 21, widthCm: 15, depthCm: 3.2, strideCm: 112, compassDir: 'СВ',
+                    groupName: 'Лёгкий двуногий теропод',
+                    ageSize: 'Молодая особь (~21 см)',
+                    pace: 'Лёгкий бег трусцой',
+                    social: 'Двигался в паре с другой особью',
+                    note: 'Тонкие когтевые бороздки отлично сохранились в мелкозернистом известняке.'
+                }
+            ],
+            iguanodont: [
+                {
+                    category: 'iguanodont',
+                    visualType: 'iguanodont',
+                    clue: 'Широкое чашеобразное понижение породы под плотной коркой осадка.',
+                    lengthCm: 46, widthCm: 43, depthCm: 6.8, strideCm: 118, compassDir: 'ЮЗ',
+                    groupName: 'Травоядный игуанодонтид',
+                    ageSize: 'Взрослая особь (~46 см)',
+                    pace: 'Спокойный мерный шаг',
+                    social: 'Движение семейной группой',
+                    note: 'Характерные широкие «копытца» орнитопода и слегка косолапая постановка стопы.'
+                },
+                {
+                    category: 'iguanodont',
+                    visualType: 'iguanodont',
+                    clue: 'Компактное вдавление в известняке на участке с ровным напластованием.',
+                    lengthCm: 23, widthCm: 21, depthCm: 3.6, strideCm: 74, compassDir: 'ЮЗ',
+                    groupName: 'Игуанодонтид (детёныш в стаде)',
+                    ageSize: 'Молодая особь (~23 см)',
+                    pace: 'Спокойный шаг рядом со взрослыми',
+                    social: 'Шли группой одновременно',
+                    note: 'Знаменитая семейная тропа Вальдесевильо: детёныши шли бок о бок со взрослыми.'
+                },
+                {
+                    category: 'iguanodont',
+                    visualType: 'iguanodont',
+                    clue: 'Массивная впадина в тёплом охристом песчанике с уплотнённым дном.',
+                    lengthCm: 50, widthCm: 47, depthCm: 7.5, strideCm: 105, compassDir: 'ЗЮЗ',
+                    groupName: 'Крупный орнитопод (игуанодон)',
+                    ageSize: 'Крупная взрослая особь (~50 см)',
+                    pace: 'Медленное передвижение',
+                    social: 'Вожак небольшой группы',
+                    note: 'Глубина вдавливания показывает огромную массу животного при переходе на четырёхногую опору.'
+                },
+                {
+                    category: 'iguanodont',
+                    visualType: 'iguanodont',
+                    clue: 'Округло-треугольная зона потемневшего известняка, засыпанная осыпью.',
+                    lengthCm: 39, widthCm: 36, depthCm: 5.4, strideCm: 110, compassDir: 'ЮЗ',
+                    groupName: 'Игуанодонтид',
+                    ageSize: 'Взрослая особь (~39 см)',
+                    pace: 'Спокойный шаг',
+                    social: 'Двигались стадом в одном направлении',
+                    note: 'Параллельная ориентация осей стоп подтверждает организованное движение группы.'
+                },
+                {
+                    category: 'iguanodont',
+                    visualType: 'iguanodont',
+                    clue: 'Умеренно глубокое углубление в центральной части известняковой плиты.',
+                    lengthCm: 35, widthCm: 33, depthCm: 4.9, strideCm: 98, compassDir: 'ЮЮЗ',
+                    groupName: 'Травоядный орнитопод',
+                    ageSize: 'Подросток / молодая особь (~35 см)',
+                    pace: 'Медленный шаг на водопой',
+                    social: 'В составе стада',
+                    note: 'Типичный для Энсисо отпечаток растительноядного динозавра нижнего мела.'
+                }
+            ],
+            sauropod: [
+                {
+                    category: 'sauropod',
+                    visualType: 'sauropod',
+                    clue: 'Крупное овальное понижение рельефа с массивным кольцевым наплывом породы.',
+                    lengthCm: 78, widthCm: 64, depthCm: 11.5, strideCm: 165, compassDir: 'ЮВ',
+                    groupName: 'Гигантский зауропод (титанозавриформ)',
+                    ageSize: 'Взрослый гигант (~78 см)',
+                    pace: 'Медленная тяжеловесная поступь',
+                    social: 'Одиночный переход вдоль берега',
+                    note: 'Колоссальный отпечаток задней конечности с характерным валом выдавленного ила.'
+                },
+                {
+                    category: 'sauropod',
+                    visualType: 'sauropod',
+                    clue: 'Глубокая чаша в известняке, заполненная слежавшейся крошкой песчаника.',
+                    lengthCm: 72, widthCm: 58, depthCm: 10.2, strideCm: 158, compassDir: 'ВЮВ',
+                    groupName: 'Крупный зауропод',
+                    ageSize: 'Взрослая особь (~72 см)',
+                    pace: 'Медленное передвижение',
+                    social: 'Двигались небольшой группой',
+                    note: 'Массивная колоннообразная нога оставила почти вертикальные стенки в породе.'
+                },
+                {
+                    category: 'sauropod',
+                    visualType: 'sauropod',
+                    clue: 'Объёмное углубление с крутыми стенками на нижней террасе склона.',
+                    lengthCm: 68, widthCm: 55, depthCm: 9.4, strideCm: 150, compassDir: 'ЮВ',
+                    groupName: 'Четвероногий зауропод',
+                    ageSize: 'Взрослая особь (~68 см)',
+                    pace: 'Спокойный тяжёлый шаг',
+                    social: 'Прошли в разное время с орнитоподами',
+                    note: 'Сочетание большого следа задней ноги и серповидного следа передней — визитная карточка зауроподов.'
+                },
+                {
+                    category: 'sauropod',
+                    visualType: 'sauropod',
+                    clue: 'Округлое вдавление средней ширины с выраженным валиком по краю.',
+                    lengthCm: 48, widthCm: 40, depthCm: 7.1, strideCm: 122, compassDir: 'ЮЮВ',
+                    groupName: 'Зауропод (молодая особь)',
+                    ageSize: 'Молодая особь (~48 см)',
+                    pace: 'Спокойный шаг в стаде',
+                    social: 'Шёл в группе со взрослыми гигантами',
+                    note: 'Даже молодые зауроподы оставляли глубокие округлые чаши в мягком карбонатном иле.'
+                },
+                {
+                    category: 'sauropod',
+                    visualType: 'sauropod',
+                    clue: 'Широкое продавленное пятно в породе со складками сжатия по периметру.',
+                    lengthCm: 82, widthCm: 67, depthCm: 12.0, strideCm: 170, compassDir: 'ЮВ',
+                    groupName: 'Гигантский зауропод Вальдесевильо',
+                    ageSize: 'Очень крупная взрослая особь (~82 см)',
+                    pace: 'Медленный шаг',
+                    social: 'Одиночная особь',
+                    note: 'Один из самых крупных отпечатков на всём участке!'
+                }
+            ],
+            ancient_fauna: [
+                {
+                    category: 'ancient_fauna',
+                    visualType: 'crocodile',
+                    faunaIcon: '🐊',
+                    clue: 'Неглубокий участок тонкослоистого известняка с продольными бороздками.',
+                    lengthCm: 19, widthCm: 14, depthCm: 2.1, strideCm: 62, compassDir: 'СЗ',
+                    groupName: 'Меловой полуплавающий крокодил (отряд Crocodyliformes)',
+                    ageSize: 'Взрослая рептилия (не динозавр)',
+                    pace: 'Плыл на мелководье, отталкиваясь лапами',
+                    social: 'Одиночная рептилия',
+                    note: 'Характерные царапины когтей по дну лагуны: это древний крокодил нижнего мела, не динозавр.'
+                },
+                {
+                    category: 'ancient_fauna',
+                    visualType: 'turtle',
+                    faunaIcon: '🐢',
+                    clue: 'Небольшой плоский участок породы с парными дугообразными отметками.',
+                    lengthCm: 16, widthCm: 15, depthCm: 1.7, strideCm: 48, compassDir: 'ЗСЗ',
+                    groupName: 'Пресноводная мезозойская черепаха (отряд Testudines)',
+                    ageSize: 'Взрослая особь (не динозавр)',
+                    pace: 'Медленное переползание по отмели',
+                    social: 'Одиночная особь',
+                    note: 'Отпечаток принадлежит древней водной черепахе из отложений бассейна Камерос.'
+                },
+                {
+                    category: 'ancient_fauna',
+                    visualType: 'pterosaur',
+                    faunaIcon: '🦅',
+                    clue: 'Тонкий асимметричный отпечаток с вытянутыми тонкими отростками на плите.',
+                    lengthCm: 18, widthCm: 11, depthCm: 1.5, strideCm: 54, compassDir: 'СВ',
+                    groupName: 'Прибрежный птерозавр (отряд Pterosauria)',
+                    ageSize: 'Взрослая летающая рептилия (не динозавр)',
+                    pace: 'Передвигался на четырёх конечностях у кромки воды',
+                    social: 'Стайное кормление на отмели',
+                    note: 'Редкий для Ла-Риохи отпечаток крылатого ящера, кормившегося на мелководье.'
+                }
+            ],
+            expedition_humor: [
+                {
+                    category: 'expedition_humor',
+                    curiosityKey: 'dog',
+                    visualType: 'dog_humor',
+                    clue: 'Участок мягкой приповерхностной глины на краю тропы.',
+                    lengthCm: 9, widthCm: 8, depthCm: 1.4, strideCm: 45, compassDir: 'СВ',
+                    groupName: 'Экспедиционный пёс Чичо (наш современник)',
+                    ageSize: 'Взрослый любопытный пёс (~3 года)',
+                    pace: 'Бодрая рысь за бутербродом лаборанта',
+                    social: 'Бегал за командой сегодня утром',
+                    note: 'Лаборатория просила передать: возраст отпечатка — около двух часов!'
+                },
+                {
+                    category: 'expedition_humor',
+                    curiosityKey: 'boot',
+                    visualType: 'boot_humor',
+                    clue: 'Запылённый участок плотного суглинка у края осмотровой дорожки.',
+                    lengthCm: 28, widthCm: 11, depthCm: 1.8, strideCm: 75, compassDir: 'ЮВ',
+                    groupName: 'Ботинок стажёра Педро (43 размер)',
+                    ageSize: 'Не применимо (протектор Vibram)',
+                    pace: 'Спешил на обед в Энсисо',
+                    social: 'Одиночный стажёр',
+                    note: 'Чёткий рисунок резинового протектора: современный след участника экспедиции.'
+                }
+            ],
+            false_positive: [
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_pocket',
+                    clue: 'Неровное углубление в известняковой корке без выраженной симметрии.',
+                    lengthCm: 31, widthCm: 27, depthCm: 4.0, strideCm: 0, compassDir: 'В',
+                    groupName: 'Пустышка: карстовое выветривание известняка',
+                    ageSize: 'Не применимо (природный скол)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Естественное углубление от вымывания породы водой — следов животных нет.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_cracks',
+                    clue: 'Участок растрескавшегося верхнего слоя породы с рельефными перемычками.',
+                    lengthCm: 29, widthCm: 28, depthCm: 1.9, strideCm: 0, compassDir: 'Ю',
+                    groupName: 'Пустышка: трещины усыхания древнего ила',
+                    ageSize: 'Не применимо (полигональные трещины)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Древний ил растрескался при высыхании на солнце — чисто геологическое образование.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_pocket',
+                    clue: 'Неглубокая округлённая каверна в верхней плите песчаника.',
+                    lengthCm: 25, widthCm: 22, depthCm: 3.1, strideCm: 0, compassDir: 'З',
+                    groupName: 'Пустышка: эрозионная каверна породы',
+                    ageSize: 'Не применимо (природное вымывание)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'След водного вихря при отложении осадка — органического происхождения не имеет.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_nodule',
+                    clue: 'Уплощённый бугристый скол с твёрдым минеральным включением внутри.',
+                    lengthCm: 22, widthCm: 20, depthCm: 2.6, strideCm: 0, compassDir: 'СВ',
+                    groupName: 'Пустышка: кальцитовая конкреция в породе',
+                    ageSize: 'Не применимо (минеральное стяжение)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Природное скопление кальцита в известняке, напоминающее округлый отпечаток.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_ripples',
+                    clue: 'Волнистая поверхность песчаника с параллельными невысокими гребнями.',
+                    lengthCm: 34, widthCm: 30, depthCm: 1.4, strideCm: 0, compassDir: 'СЗ',
+                    groupName: 'Пустышка: окаменевшая рябь волн мелководья',
+                    ageSize: 'Не применимо (осадочная структура)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Застывшая в камне рябь от волн меловой лагуны — не является следом существа.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_pocket',
+                    clue: 'Неровный выветренный карман в известняке с гладким сбитым краем.',
+                    lengthCm: 27, widthCm: 24, depthCm: 2.8, strideCm: 0, compassDir: 'ЮВ',
+                    groupName: 'Пустышка: ветровая корразия известняковой плиты',
+                    ageSize: 'Не применимо (природное выветривание)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Песок и ветер выточили естественное углубление — следов животных здесь нет.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_nodule',
+                    clue: 'Шероховатый минеральный нарост и трещиноватый скол на поверхности слоя.',
+                    lengthCm: 21, widthCm: 19, depthCm: 2.2, strideCm: 0, compassDir: 'СВ',
+                    groupName: 'Пустышка: кремнистый желвак и скол породы',
+                    ageSize: 'Не применимо (минеральное включение)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Плотный природный желвак в известняке — палеонтологическим следом не является.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_cracks',
+                    clue: 'Сеть мелких трещин на обветренной плите мергеля без следов конечностей.',
+                    lengthCm: 26, widthCm: 23, depthCm: 1.8, strideCm: 0, compassDir: 'СВ',
+                    groupName: 'Пустышка: сетка усадочных трещин мергеля',
+                    ageSize: 'Не применимо (осадочная текстура)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'Геологическая сетка трещин при обезвоживании осадка — не след фауны.'
+                },
+                {
+                    category: 'false_positive',
+                    visualType: 'decoy_ripples',
+                    clue: 'Полосы волновой ряби на песчаниковой плите в стороне от основной тропы.',
+                    lengthCm: 32, widthCm: 28, depthCm: 1.5, strideCm: 0, compassDir: 'ЮЗ',
+                    groupName: 'Пустышка: волновая рябь мелководной лагуны',
+                    ageSize: 'Не применимо (осадочная структура)',
+                    pace: 'Не применимо',
+                    social: 'Не применимо',
+                    note: 'След колебаний воды — чисто неорганическая структура осадочного пласта.'
+                }
+            ]
+        };
+
+        /* ============================================================================
+           СОСТОЯНИЕ ИГРЫ
+           ============================================================================ */
+        let state = {
+            mission: MISSIONS.theropod,
+            isRandomMode: false,
+            sites: [],
+            activeSiteId: null,
+            currentStage: 1,
+            cleaningTool: 'scraper',
+            crustGrid: [],
+            dustGrid: [],
+            plasterGrid: [],
+            crustProgress: 0,
+            dustProgress: 0,
+            plasterProgress: 0,
+            plasterPourActive: false,
+            notebookDone: false,
+            photosCount: 0,
+            plasterDone: false,
+            firstEntryTipDismissed: false,
+            wrongHypothesesThisMission: 0,
+            archive: [],
+            panX: 0,
+            panY: 0,
+            zoom: 0.72,
+            isDragging: false,
+            dragMoved: false,
+            dragStartX: 0,
+            dragStartY: 0,
+            pinchStartDist: 0,
+            pinchStartZoom: 0.72,
+            labAnimFrame: null
+        };
+
+        const dustLayerCanvas = document.createElement('canvas');
+        dustLayerCanvas.width = 320;
+        dustLayerCanvas.height = 320;
+        const dustLayerCtx = dustLayerCanvas.getContext('2d');
+
+        const crustLayerCanvas = document.createElement('canvas');
+        crustLayerCanvas.width = 320;
+        crustLayerCanvas.height = 320;
+        const crustLayerCtx = crustLayerCanvas.getContext('2d');
+
+        /* ============================================================================
+           SVG-ГЕНЕРАТОР ОТПЕЧАТКОВ И НЕЙТРАЛЬНОГО ЗНАКА ПУСТЫШКИ
+           ============================================================================ */
+        function getFootprintSVG(visualType, isCloseup = false, isFaintPreview = false, isPlasterCast = false) {
+            const size = isCloseup ? 220 : 54;
+            const opacityAttr = isFaintPreview ? 'opacity="0.34"' : 'opacity="1"';
+
+            const mainFill = isPlasterCast ? '#dfd7c8' : '#8b6b47';
+            const altFill = isPlasterCast ? '#d9d0c0' : '#836645';
+            const deepFill = isPlasterCast ? '#cfc5b2' : '#755838';
+            const strokeCol = isPlasterCast ? '#9c907b' : '#5e452a';
+            const lineCol = isPlasterCast ? '#8f836e' : '#6b5134';
+            const decoyFill = isPlasterCast ? '#d8d0c2' : '#9e886b';
+            const decoyStroke = isPlasterCast ? '#918673' : '#6e5c46';
+            const castSoftCloud = isPlasterCast
+                ? `<ellipse cx="60" cy="60" rx="50" ry="48" fill="#f3eee3" opacity="0.72"/>`
+                : '';
+
+            switch (visualType) {
+                case 'theropod':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <g filter="url(#rockShadow)">
+                            <path d="M60,12 C64,25 66,44 65,64 L86,34 C91,27 96,24 98,27 C99,31 92,45 74,72 C71,84 67,102 60,108 C53,102 49,84 46,72 C28,45 21,31 22,27 C24,24 29,27 34,34 L55,64 C54,44 56,25 60,12 Z" fill="${mainFill}" stroke="${strokeCol}" stroke-width="2.5"/>
+                            <path d="M60,5 L62,14 L58,14 Z M99,22 L95,30 L92,27 Z M21,22 L28,27 L25,30 Z" fill="${strokeCol}"/>
+                        </g>
+                    </svg>`;
+                case 'iguanodont':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <g filter="url(#rockShadow)">
+                            <path d="M60,18 C70,18 74,34 73,52 C84,38 97,34 102,42 C106,49 95,64 82,74 C83,90 74,102 60,102 C46,102 37,90 38,74 C25,64 14,49 18,42 C23,34 36,38 47,52 C46,34 50,18 60,18 Z" fill="${altFill}" stroke="${strokeCol}" stroke-width="3"/>
+                        </g>
+                    </svg>`;
+                case 'sauropod':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <g filter="url(#rockShadow)">
+                            <ellipse cx="60" cy="64" rx="42" ry="46" fill="${mainFill}" opacity="0.55"/>
+                            <ellipse cx="60" cy="64" rx="33" ry="37" fill="${deepFill}" stroke="${strokeCol}" stroke-width="3.5"/>
+                            <circle cx="42" cy="30" r="5" fill="${strokeCol}"/>
+                            <circle cx="55" cy="26" r="5.5" fill="${strokeCol}"/>
+                            <circle cx="69" cy="27" r="5" fill="${strokeCol}"/>
+                        </g>
+                    </svg>`;
+                case 'crocodile':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <path d="M35,25 Q42,55 32,88 M52,20 Q58,55 50,92 M70,22 Q75,55 68,90 M86,30 Q90,58 84,86" stroke="${lineCol}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case 'turtle':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <path d="M28,44 Q45,30 62,46 M58,42 Q76,28 92,45 M30,78 Q48,64 64,80 M56,76 Q75,62 90,79" stroke="${lineCol}" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    </svg>`;
+                case 'pterosaur':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <path d="M48,74 L30,36 M54,72 L52,26 M60,72 L76,34 M64,74 L94,68" stroke="${lineCol}" stroke-width="4" stroke-linecap="round" fill="none"/>
+                        <circle cx="56" cy="76" r="7" fill="${altFill}" stroke="${strokeCol}" stroke-width="2"/>
+                    </svg>`;
+                case 'dog_humor':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <path d="M44,76 C44,64 76,64 76,76 C82,86 70,96 60,92 C50,96 38,86 44,76 Z" fill="${mainFill}" stroke="${strokeCol}" stroke-width="2"/>
+                        <ellipse cx="36" cy="54" rx="7" ry="10" transform="rotate(-18 36 54)" fill="${mainFill}"/>
+                        <ellipse cx="52" cy="43" rx="7" ry="11" transform="rotate(-6 52 43)" fill="${mainFill}"/>
+                        <ellipse cx="68" cy="43" rx="7" ry="11" transform="rotate(6 68 43)" fill="${mainFill}"/>
+                        <ellipse cx="84" cy="54" rx="7" ry="10" transform="rotate(18 84 54)" fill="${mainFill}"/>
+                    </svg>`;
+                case 'boot_humor':
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <rect x="40" y="16" width="40" height="58" rx="18" fill="${mainFill}" stroke="${strokeCol}" stroke-width="2.5"/>
+                        <rect x="43" y="78" width="34" height="24" rx="8" fill="${mainFill}" stroke="${strokeCol}" stroke-width="2.5"/>
+                        <path d="M44,32 H76 M44,44 H76 M44,56 H76 M46,88 H74" stroke="${strokeCol}" stroke-width="3"/>
+                    </svg>`;
+                case 'decoy_cracks':
+                case 'decoy_nodule':
+                case 'decoy_ripples':
+                case 'decoy_pocket':
+                default:
+                    return `
+                    <svg width="${size}" height="${size}" viewBox="0 0 120 120" ${opacityAttr}>
+                        ${castSoftCloud}
+                        <g filter="url(#rockShadow)">
+                            <path d="M25,68 C21,51 32,35 48,29 C61,24 77,28 88,38 C97,48 97,65 88,77 C79,89 61,93 43,89 C31,87 28,78 25,68 Z" fill="${decoyFill}" stroke="${decoyStroke}" stroke-width="3" stroke-linejoin="round"/>
+                            <ellipse cx="56" cy="59" rx="18" ry="12" fill="none" stroke="${decoyStroke}" stroke-width="2" opacity="0.55"/>
+                        </g>
+                    </svg>`;
+            }
+        }
+
+        function getAncientFaunaIcon(siteOrType) {
+            const key = typeof siteOrType === 'string' ? siteOrType : (siteOrType && siteOrType.visualType);
+            if (siteOrType && siteOrType.faunaIcon) return siteOrType.faunaIcon;
+            if (key === 'turtle') return '🐢';
+            if (key === 'pterosaur') return '🦅';
+            return '🐊';
+        }
+
+        /* ============================================================================
+           ИНИЦИАЛИЗАЦИЯ И ПЕРЕМЕШИВАНИЕ 31 НЕПЕРЕСЕКАЮЩЕЙСЯ ТОЧКИ НА ПЛАСТЕ
+           ============================================================================ */
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function buildFullSpecimenSet() {
+            return shuffleArray([
+                ...SPECIMEN_POOLS.theropod,
+                ...SPECIMEN_POOLS.iguanodont,
+                ...SPECIMEN_POOLS.sauropod,
+                ...SPECIMEN_POOLS.false_positive,
+                ...SPECIMEN_POOLS.ancient_fauna,
+                ...SPECIMEN_POOLS.expedition_humor
+            ]);
+        }
+
+        function generateNonOverlappingCoords(count) {
+            const coords = [];
+            const MIN_DIST = 152;
+            const minX = 135, maxX = 1585;
+            const minY = 125, maxY = 1155;
+
+            const cols = 7, rows = 5;
+            const cellW = (maxX - minX) / cols;
+            const cellH = (maxY - minY) / rows;
+            const cells = [];
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    cells.push({ r, c });
+                }
+            }
+            const shuffledCells = shuffleArray(cells);
+
+            for (let i = 0; i < count; i++) {
+                const cell = shuffledCells[i % shuffledCells.length];
+                let bestX = Math.round(minX + (cell.c + 0.5) * cellW);
+                let bestY = Math.round(minY + (cell.r + 0.5) * cellH);
+
+                for (let attempt = 0; attempt < 50; attempt++) {
+                    const candX = Math.round(minX + (cell.c + 0.22 + Math.random() * 0.56) * cellW);
+                    const candY = Math.round(minY + (cell.r + 0.22 + Math.random() * 0.56) * cellH);
+                    const tooClose = coords.some(p => Math.hypot(p.x - candX, p.y - candY) < MIN_DIST);
+                    if (!tooClose) {
+                        bestX = candX;
+                        bestY = candY;
+                        break;
+                    }
+                }
+                coords.push({ x: bestX, y: bestY });
+            }
+            return coords;
+        }
+
+        function startMission(missionKey) {
+            try {
+                state.isRandomMode = (missionKey === 'random');
+                if (missionKey === 'random' || !MISSIONS[missionKey]) {
+                    const keys = Object.keys(MISSIONS);
+                    missionKey = keys[Math.floor(Math.random() * keys.length)];
+                }
+                state.mission = MISSIONS[missionKey];
+                state.archive = [];
+                state.wrongHypothesesThisMission = 0;
+
+                const specimens = buildFullSpecimenSet();
+                const coords = generateNonOverlappingCoords(specimens.length);
+
+                state.sites = specimens.map((tpl, idx) => ({
+                    ...tpl,
+                    id: idx + 1,
+                    code: `#${String(idx + 1).padStart(2, '0')}`,
+                    x: coords[idx].x,
+                    y: coords[idx].y,
+                    rotation: Math.floor(Math.random() * 360),
+                    status: 'unexplored',
+                    decoyCounted: false
+                }));
+
+                document.getElementById('screen-start').classList.add('hidden');
+                const victoryModal = document.getElementById('modal-victory');
+                victoryModal.classList.add('hidden');
+                victoryModal.classList.remove('flex');
+
+                if (!state.firstEntryTipDismissed) {
+                    document.getElementById('first-entry-tip').classList.remove('hidden');
+                }
+
+                updateHUD();
+                updateAchievementBadges();
+                renderSlabSites();
+                resetView();
+            } catch (err) {
+                console.error('Error starting mission:', err);
+            }
+        }
+
+        function dismissFirstEntryTip() {
+            state.firstEntryTipDismissed = true;
+            document.getElementById('first-entry-tip').classList.add('hidden');
+        }
+
+        function restartSameGoalShuffled() {
+            startMission(state.isRandomMode ? 'random' : state.mission.id);
+        }
+
+        function performReturnToStartScreen() {
+            if (state.labAnimFrame) cancelAnimationFrame(state.labAnimFrame);
+            const wb = document.getElementById('modal-workbench');
+            wb.classList.add('hidden');
+            wb.classList.remove('flex');
+            const victoryModal = document.getElementById('modal-victory');
+            victoryModal.classList.add('hidden');
+            victoryModal.classList.remove('flex');
+            updateAchievementBadges();
+            document.getElementById('screen-start').classList.remove('hidden');
+        }
+
+        function returnToStartScreen() {
+            const victoryVisible = !document.getElementById('modal-victory').classList.contains('hidden');
+            if (victoryVisible) {
+                performReturnToStartScreen();
+                return;
+            }
+            openConfirmModal(
+                'Сбросить миссию и выйти?',
+                'Текущий прогресс на пласте Вальдесевильо будет сброшен, а точки перемешаются. Вы точно хотите сбросить и выйти?',
+                'Да, сбросить',
+                performReturnToStartScreen
+            );
+        }
+
+        /* ============================================================================
+           ОКНО ОПИСАНИЯ ТЕКУЩЕЙ МИССИИ
+           ============================================================================ */
+        function openMissionInfoModal() {
+            document.getElementById('mi-icon').textContent = state.mission.icon;
+            document.getElementById('mi-title').textContent = state.mission.title;
+            document.getElementById('mi-cues').textContent = state.mission.cues;
+            const modal = document.getElementById('modal-mission-info');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMissionInfoModal() {
+            const modal = document.getElementById('modal-mission-info');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ============================================================================
+           ОБНОВЛЕНИЕ HUD И ОТРИСОВКА ТОЧЕК НА БОЛЬШОМ ПЛАСТЕ
+           ============================================================================ */
+        function updateHUD() {
+            const foundTargets = state.archive.filter(item => item.isTargetMatch).length;
+            document.getElementById('hud-goal-badge').textContent = state.mission.icon;
+            document.getElementById('hud-progress-pill').textContent = `${foundTargets} / 5`;
+            document.getElementById('hud-archive-count').textContent = state.archive.length;
+
+            const segContainer = document.getElementById('hud-segments');
+            segContainer.innerHTML = '';
+            for (let i = 0; i < 5; i++) {
+                const seg = document.createElement('div');
+                seg.className = i < foundTargets
+                    ? 'w-8 h-2.5 rounded-full bg-[#5b7b4a] transition-all'
+                    : 'w-8 h-2.5 rounded-full bg-[#e8dec8]';
+                segContainer.appendChild(seg);
+            }
+        }
+
+        function renderSlabSites() {
+            const container = document.getElementById('slab-sites-container');
+            container.innerHTML = '';
+
+            state.sites.forEach(site => {
+                const el = document.createElement('button');
+                el.type = 'button';
+                el.style.left = `${site.x}px`;
+                el.style.top = `${site.y}px`;
+                el.className = 'group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center focus:outline-none cursor-pointer';
+
+                let badgeHTML = '';
+                let ringClass = 'border-[#8f724d] crusted-rock-node site-marker-pulse';
+                let innerPatchHTML = '';
+
+                if (site.status === 'completed') {
+                    const matched = site.category === state.mission.targetCategory;
+                    ringClass = matched
+                        ? 'border-[#5b7b4a] bg-[#5b7b4a]/25'
+                        : 'border-[#7d6448] bg-[#7d6448]/20';
+                    badgeHTML = matched
+                        ? `<span class="mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#5b7b4a] text-white shadow whitespace-nowrap">✓ Цель</span>`
+                        : `<span class="mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#6e5844] text-white shadow whitespace-nowrap">Изучено</span>`;
+                    innerPatchHTML = `<div style="transform: rotate(${site.rotation}deg);">${getFootprintSVG(site.visualType, false)}</div>`;
+                } else if (site.status === 'skipped') {
+                    ringClass = 'border-[#8c735b] bg-[#d9c8ab]/80 opacity-85';
+                    badgeHTML = `<span class="mt-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#e8decb] text-[#544132] border border-[#bfa57e] whitespace-nowrap">🪨 Отсеяно (${site.code})</span>`;
+                    innerPatchHTML = `<div class="w-12 h-12 rounded-full bg-[#b79f7c]/60 border border-[#967b56]/50 flex items-center justify-center text-lg">🪨</div>`;
+                } else {
+                    badgeHTML = `<span class="mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#fbf7ef]/95 text-[#3d2e1e] border border-[#cbb289] shadow-sm group-hover:bg-[#b85a34] group-hover:text-white transition whitespace-nowrap">Точка ${site.code}</span>`;
+                    innerPatchHTML = `
+                        <div class="w-14 h-14 rounded-full relative flex items-center justify-center">
+                            <div class="w-9 h-7 rounded-full bg-[#8f714c]/30 blur-[2px]"></div>
+                            <span class="absolute w-1.5 h-1.5 rounded-full bg-[#6d5234]/45 top-3 left-4"></span>
+                            <span class="absolute w-2 h-1.5 rounded-full bg-[#efe2ca]/55 bottom-3 right-4"></span>
+                        </div>
+                    `;
+                }
+
+                el.innerHTML = `
+                    <div class="w-20 h-20 rounded-full border-2 ${ringClass} flex items-center justify-center shadow-md group-hover:scale-110 transition-transform relative overflow-hidden">
+                        ${innerPatchHTML}
+                    </div>
+                    ${badgeHTML}
+                `;
+
+                el.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (state.dragMoved) return;
+                    openSiteWorkbench(site.id);
+                });
+
+                container.appendChild(el);
+            });
+        }
+
+        /* ============================================================================
+           ПАНОРАМИРОВАНИЕ, PINCH-TO-ZOOM И МАСШТАБИРОВАНИЕ ПЛАСТА
+           ============================================================================ */
+        const viewport = document.getElementById('slab-viewport');
+        const world = document.getElementById('slab-world');
+
+        function applyTransform() {
+            const vw = viewport.clientWidth || window.innerWidth;
+            const vh = viewport.clientHeight || (window.innerHeight - 60);
+            const scaledW = 1720 * state.zoom;
+            const scaledH = 1280 * state.zoom;
+
+            if (scaledW <= vw) {
+                state.panX = (vw - scaledW) / 2;
+            } else {
+                const minX = vw - scaledW;
+                state.panX = Math.max(minX, Math.min(0, state.panX));
+            }
+
+            if (scaledH <= vh) {
+                state.panY = (vh - scaledH) / 2;
+            } else {
+                const minY = vh - scaledH;
+                state.panY = Math.max(minY, Math.min(0, state.panY));
+            }
+
+            world.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+            const label = document.getElementById('zoom-percent-label');
+            if (label) label.textContent = `${Math.round(state.zoom * 100)}%`;
+        }
+
+        function setZoomAroundPoint(newZoom, centerX, centerY) {
+            const prevZoom = state.zoom;
+            state.zoom = Math.max(0.52, Math.min(2.6, +newZoom.toFixed(2)));
+            state.panX = centerX - (centerX - state.panX) * (state.zoom / prevZoom);
+            state.panY = centerY - (centerY - state.panY) * (state.zoom / prevZoom);
+            applyTransform();
+        }
+
+        function adjustZoom(delta) {
+            setZoomAroundPoint(state.zoom + delta, viewport.clientWidth / 2, viewport.clientHeight / 2);
+        }
+
+        function resetView() {
+            const vw = viewport.clientWidth || window.innerWidth;
+            const vh = viewport.clientHeight || (window.innerHeight - 60);
+            state.zoom = vw < 640 ? 0.56 : 0.74;
+            state.panX = (vw - 1720 * state.zoom) / 2;
+            state.panY = (vh - 1280 * state.zoom) / 2;
+            applyTransform();
+        }
+
+        viewport.addEventListener('pointerdown', (e) => {
+            if (e.target.closest('button') || e.target.closest('#first-entry-tip')) return;
+            state.isDragging = true;
+            state.dragMoved = false;
+            state.dragStartX = e.clientX - state.panX;
+            state.dragStartY = e.clientY - state.panY;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!state.isDragging) return;
+            const dx = Math.abs(e.clientX - (state.dragStartX + state.panX));
+            const dy = Math.abs(e.clientY - (state.dragStartY + state.panY));
+            if (dx > 4 || dy > 4) state.dragMoved = true;
+            state.panX = e.clientX - state.dragStartX;
+            state.panY = e.clientY - state.dragStartY;
+            applyTransform();
+        });
+
+        window.addEventListener('pointerup', () => {
+            state.isDragging = false;
+            setTimeout(() => { state.dragMoved = false; }, 40);
+        });
+
+        viewport.addEventListener('touchstart', (e) => {
+            if (e.touches.length === 2) {
+                state.isDragging = false;
+                const t1 = e.touches[0], t2 = e.touches[1];
+                state.pinchStartDist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+                state.pinchStartZoom = state.zoom;
+            }
+        }, { passive: true });
+
+        viewport.addEventListener('touchmove', (e) => {
+            if (e.touches.length === 2 && state.pinchStartDist > 0) {
+                e.preventDefault();
+                const t1 = e.touches[0], t2 = e.touches[1];
+                const dist = Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+                const midX = (t1.clientX + t2.clientX) / 2;
+                const midY = (t1.clientY + t2.clientY) / 2;
+                const scaleFactor = dist / state.pinchStartDist;
+                setZoomAroundPoint(state.pinchStartZoom * scaleFactor, midX, midY);
+            }
+        }, { passive: false });
+
+        viewport.addEventListener('touchend', () => {
+            state.pinchStartDist = 0;
+        });
+
+        viewport.addEventListener('wheel', (e) => {
+            e.preventDefault();
+            const rect = viewport.getBoundingClientRect();
+            setZoomAroundPoint(
+                state.zoom + (e.deltaY < 0 ? 0.12 : -0.12),
+                e.clientX - rect.left,
+                e.clientY - rect.top
+            );
+        }, { passive: false });
+
+        window.addEventListener('resize', applyTransform);
+
+        /* ============================================================================
+           ВЕРСТАК ОТ ПЕРВОГО ЛИЦА: 5 ЭТАПОВ ПОЛЕВОГО ИССЛЕДОВАНИЯ
+           ============================================================================ */
+        function openSiteWorkbench(siteId) {
+            const site = state.sites.find(s => s.id === siteId);
+            if (!site) return;
+
+            if (site.status === 'completed') {
+                openJournalModal();
+                return;
+            }
+
+            state.activeSiteId = siteId;
+            state.cleaningTool = 'scraper';
+            state.crustProgress = 0;
+            state.dustProgress = 0;
+            state.plasterProgress = 0;
+            state.plasterPourActive = false;
+            state.notebookDone = false;
+            state.photosCount = 0;
+            state.plasterDone = false;
+
+            const printBox = document.getElementById('print-reveal-svg');
+            printBox.style.transform = 'scale(1)';
+            printBox.innerHTML = `<div style="transform: rotate(${site.rotation}deg); filter: blur(1.4px);">${getFootprintSVG(site.visualType, true, true, false)}</div>`;
+
+            document.getElementById('photo-markers-overlay').classList.add('hidden');
+            document.getElementById('plaster-badge').classList.add('opacity-0');
+
+            document.getElementById('stage1-trowel-icon').innerHTML = getTrowelSVG(22);
+            document.getElementById('icon-tool-trowel').innerHTML = getTrowelSVG(24);
+            document.getElementById('icon-tool-widebrush').innerHTML = getWideBrushSVG(24);
+
+            initCrustAndDustLayers();
+            renderCompositeCanvas(true);
+
+            document.getElementById('wb-sector-tag').textContent = `Точка ${site.code}`;
+            document.getElementById('stage1-clue-text').textContent = site.clue;
+
+            const modal = document.getElementById('modal-workbench');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            goToStage(1);
+        }
+
+        function closeWorkbench() {
+            if (state.labAnimFrame) cancelAnimationFrame(state.labAnimFrame);
+            const modal = document.getElementById('modal-workbench');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function goToStage(stageNum) {
+            state.currentStage = stageNum;
+            const site = state.sites.find(s => s.id === state.activeSiteId);
+
+            for (let i = 1; i <= 5; i++) {
+                const panel = document.getElementById(`panel-stage-${i}`);
+                const pill = document.getElementById(`step-pill-${i}`);
+                if (i === stageNum) {
+                    panel.classList.remove('hidden');
+                    pill.className = 'px-2.5 py-1 rounded-full bg-[#b85a34] text-white font-bold';
+                } else {
+                    panel.classList.add('hidden');
+                    pill.className = i < stageNum
+                        ? 'px-2.5 py-1 rounded-full bg-[#5b7b4a] text-white'
+                        : 'px-2.5 py-1 rounded-full bg-[#e8dec8] text-[#6e5844]';
+                }
+            }
+
+            const titles = {
+                1: 'Этап 1: Осмотр квадрата 50×50 см',
+                2: 'Этап 2: Расчистка поверхности породы',
+                3: 'Этап 3: Полевой блокнот и фотофиксация',
+                4: 'Этап 4: Снятие слепка (сохранность in situ)',
+                5: 'Этап 5: Лабораторная идентификация'
+            };
+            document.getElementById('wb-stage-title').textContent = titles[stageNum];
+            document.getElementById('wb-stage-title').className = 'font-bold text-xs sm:text-base md:text-lg text-[#3d2e1e] leading-[1.25] whitespace-normal';
+
+            document.getElementById('stage2-progress-bars').classList.toggle('hidden', stageNum !== 2);
+            document.getElementById('stage4-progress-bar').classList.toggle('hidden', stageNum !== 4);
+            document.getElementById('fp-tool-cursor').classList.toggle('hidden', stageNum !== 2);
+            document.getElementById('photo-markers-overlay').classList.toggle('hidden', stageNum !== 3);
+
+            const printBox = document.getElementById('print-reveal-svg');
+
+            if (stageNum === 1) {
+                printBox.style.transform = 'scale(1)';
+                document.getElementById('wb-surface-status').textContent = 'Тонкая корка скрывает рельеф';
+            } else if (stageNum === 2) {
+                printBox.style.transform = 'scale(1)';
+                if (site) {
+                    printBox.innerHTML = `<div style="transform: rotate(${site.rotation}deg);">${getFootprintSVG(site.visualType, true, false, false)}</div>`;
+                }
+                document.getElementById('wb-surface-status').textContent = 'Шаг 2А: Снимите корку кельмой';
+                renderCompositeCanvas(false);
+                selectCleaningTool('scraper');
+
+                const btnNext = document.getElementById('btn-stage2-next');
+                btnNext.disabled = true;
+                btnNext.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#d8c3a0] bg-[#ebe2d2] text-[#7c6957] flex flex-col items-center justify-center gap-1 transition cursor-not-allowed opacity-55';
+                document.getElementById('stage2-next-sub').textContent = 'Очистите';
+            } else if (stageNum === 3) {
+                printBox.style.transform = 'scale(0.88)';
+                document.getElementById('wb-surface-status').textContent = 'Рельеф открыт • Готово к замерам';
+                resetStage3UI();
+            } else if (stageNum === 4) {
+                printBox.style.transform = 'scale(0.94)';
+                document.getElementById('wb-surface-status').textContent = 'Подготовка слепка для лаборатории';
+                initPlasterPourCanvas();
+                document.getElementById('pour-percent-label').textContent = '0%';
+                document.getElementById('pour-progress-fill').style.width = '0%';
+                document.getElementById('stage4-inline-hint').classList.add('hidden');
+
+                const btnPour = document.getElementById('btn-pour-plaster');
+                btnPour.disabled = false;
+                btnPour.className = 'w-full py-3 px-4 rounded-xl border-2 border-[#8a643b] bg-[#f6efe2] hover:bg-[#efe1c8] text-[#3d2e1e] font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2.5 transition cursor-pointer';
+                document.getElementById('btn-pour-plaster-text').textContent = 'Залить состав и снять слепок';
+
+                const btnSend = document.getElementById('btn-send-lab');
+                btnSend.className = 'w-full py-3 px-4 rounded-xl bg-[#cbb289] hover:bg-[#bfa377] text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer';
+            } else if (stageNum === 5) {
+                printBox.style.transform = 'scale(0.94)';
+                document.getElementById('wb-surface-status').textContent = 'Данные переданы в Энсисо';
+                document.getElementById('fp-tool-cursor').classList.add('hidden');
+                document.getElementById('plaster-badge').classList.add('opacity-0');
+                mainCtx.clearRect(0, 0, 320, 320);
+                if (site) {
+                    printBox.innerHTML = `<div style="transform: rotate(${site.rotation}deg);">${getFootprintSVG(site.visualType, true, false, true)}</div>`;
+                }
+                startLabAnalysis();
+            }
+        }
+
+        /* --- ЭТАП 1: РЕШЕНИЕ ИССЛЕДОВАТЕЛЯ --- */
+        function chooseHypothesis(choice) {
+            const site = state.sites.find(s => s.id === state.activeSiteId);
+            if (!site) return;
+
+            if (choice === 'excavate') {
+                if (site.category === 'false_positive' || site.category === 'expedition_humor') {
+                    state.wrongHypothesesThisMission++;
+                }
+                goToStage(2);
+            } else {
+                site.status = 'skipped';
+                recordDecoyDiscovery(site);
+                closeWorkbench();
+                renderSlabSites();
+            }
+        }
+
+        /* --- ЭТАП 2: ДВУХСЛОЙНАЯ РАСЧИСТКА (КЕЛЬМА -> 100% -> ШИРОКАЯ КИСТЬ -> 100%) --- */
+        const mainCanvas = document.getElementById('dust-canvas');
+        const mainCtx = mainCanvas.getContext('2d');
+        let isCanvasPointerDown = false;
+        let lastTrowelSoundTime = 0;
+        let lastBrushSoundTime = 0;
+
+        function initCrustAndDustLayers() {
+            mainCanvas.width = 320;
+            mainCanvas.height = 320;
+
+            state.crustGrid = Array.from({ length: 10 }, () => Array(10).fill(false));
+            state.dustGrid = Array.from({ length: 10 }, () => Array(10).fill(false));
+
+            dustLayerCtx.globalCompositeOperation = 'source-over';
+            dustLayerCtx.clearRect(0, 0, 320, 320);
+            const dustGrad = dustLayerCtx.createRadialGradient(160, 160, 15, 160, 160, 185);
+            dustGrad.addColorStop(0, 'rgba(241, 229, 206, 0.94)');
+            dustGrad.addColorStop(1, 'rgba(224, 207, 177, 0.96)');
+            dustLayerCtx.fillStyle = dustGrad;
+            dustLayerCtx.fillRect(0, 0, 320, 320);
+
+            for (let i = 0; i < 420; i++) {
+                dustLayerCtx.fillStyle = i % 2 === 0 ? 'rgba(255, 251, 242, 0.72)' : 'rgba(191, 167, 130, 0.45)';
+                dustLayerCtx.beginPath();
+                dustLayerCtx.arc(Math.random() * 320, Math.random() * 320, 1.5 + Math.random() * 3.2, 0, Math.PI * 2);
+                dustLayerCtx.fill();
+            }
+
+            crustLayerCtx.globalCompositeOperation = 'source-over';
+            crustLayerCtx.clearRect(0, 0, 320, 320);
+            const crustGrad = crustLayerCtx.createRadialGradient(160, 160, 15, 160, 160, 185);
+            crustGrad.addColorStop(0, '#c2a77e');
+            crustGrad.addColorStop(1, '#a88c63');
+            crustLayerCtx.fillStyle = crustGrad;
+            crustLayerCtx.fillRect(0, 0, 320, 320);
+
+            for (let i = 0; i < 650; i++) {
+                crustLayerCtx.fillStyle = i % 2 === 0 ? 'rgba(92, 68, 42, 0.45)' : 'rgba(245, 234, 212, 0.46)';
+                crustLayerCtx.beginPath();
+                crustLayerCtx.arc(Math.random() * 320, Math.random() * 320, 1.3 + Math.random() * 2.9, 0, Math.PI * 2);
+                crustLayerCtx.fill();
+            }
+
+            const btnBrush = document.getElementById('btn-tool-brush');
+            btnBrush.disabled = true;
+            btnBrush.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#d8c3a0] bg-[#ebe2d2] text-[#7c6957] flex flex-col items-center justify-center gap-1 transition cursor-not-allowed opacity-55';
+            document.getElementById('brush-status-sub').textContent = 'Закрыто';
+            document.getElementById('scraper-status-sub').textContent = 'Снять корку';
+
+            document.getElementById('crust-progress-fill').style.width = '0%';
+            document.getElementById('crust-percent-label').textContent = '0%';
+            document.getElementById('dust-progress-fill').style.width = '0%';
+            document.getElementById('dust-percent-label').textContent = '0%';
+        }
+
+        function renderCompositeCanvas(isStage1Preview = false) {
+            mainCtx.globalCompositeOperation = 'source-over';
+            mainCtx.clearRect(0, 0, 320, 320);
+
+            if (isStage1Preview) {
+                mainCtx.save();
+                mainCtx.globalAlpha = 0.76;
+                mainCtx.drawImage(crustLayerCanvas, 0, 0);
+                mainCtx.restore();
+                return;
+            }
+
+            mainCtx.drawImage(dustLayerCanvas, 0, 0);
+            mainCtx.drawImage(crustLayerCanvas, 0, 0);
+        }
+
+        function selectCleaningTool(tool) {
+            if (tool === 'brush' && state.crustProgress < 100) return;
+            state.cleaningTool = tool;
+            const btnScraper = document.getElementById('btn-tool-scraper');
+            const btnBrush = document.getElementById('btn-tool-brush');
+            const cursor = document.getElementById('fp-tool-cursor');
+            const badge = document.getElementById('cleaning-phase-badge');
+
+            if (tool === 'scraper') {
+                btnScraper.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#b85a34] bg-[#b85a34]/15 text-[#3d2e1e] flex flex-col items-center justify-center gap-1 transition cursor-pointer';
+                if (state.crustProgress >= 100) {
+                    btnBrush.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#5b7b4a] bg-[#f6efe2] text-[#3d2e1e] flex flex-col items-center justify-center gap-1 transition cursor-pointer';
+                }
+                cursor.innerHTML = getTrowelSVG(48);
+                badge.textContent = `Шаг 2А: Снимите корку археологической кельмой (${state.crustProgress}%)`;
+            } else {
+                btnBrush.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#5b7b4a] bg-[#5b7b4a]/15 text-[#3d2e1e] flex flex-col items-center justify-center gap-1 transition cursor-pointer';
+                btnScraper.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#d8c3a0] bg-[#f6efe2] text-[#3d2e1e] flex flex-col items-center justify-center gap-1 transition cursor-pointer opacity-75';
+                cursor.innerHTML = getWideBrushSVG(48);
+                document.getElementById('brush-status-sub').textContent = state.dustProgress >= 100 ? 'Чисто ✓' : 'Смести пыль';
+                badge.textContent = `Шаг 2Б: Смахните известняковую пыль широкой кистью (${state.dustProgress}%)`;
+            }
+        }
+
+        function markGridCells(grid, cx, cy, radius) {
+            let clearedCount = 0;
+            for (let r = 0; r < 10; r++) {
+                const cellCenterY = (r + 0.5) * 32;
+                for (let c = 0; c < 10; c++) {
+                    const cellCenterX = (c + 0.5) * 32;
+                    if (!grid[r][c] && Math.hypot(cellCenterX - cx, cellCenterY - cy) <= radius) {
+                        grid[r][c] = true;
+                    }
+                    if (grid[r][c]) clearedCount++;
+                }
+            }
+            return clearedCount;
+        }
+
+        function spawnDustParticles(rect, clientX, clientY, mode) {
+            const count = mode === 'plaster' ? 3 : 5;
+            for (let i = 0; i < count; i++) {
+                const puff = document.createElement('div');
+                const size = mode === 'crust' ? (4 + Math.random() * 5) : (8 + Math.random() * 10);
+                puff.style.width = `${size}px`;
+                puff.style.height = `${size}px`;
+                puff.style.left = `${clientX - rect.left}px`;
+                puff.style.top = `${clientY - rect.top}px`;
+                puff.style.backgroundColor =
+                    mode === 'crust' ? '#876541' :
+                    mode === 'dust' ? 'rgba(248, 241, 224, 0.9)' :
+                    'rgba(255, 253, 248, 0.95)';
+                puff.className = 'absolute rounded-full pointer-events-none z-20 transition-all duration-500';
+                document.getElementById('rock-closeup-box').appendChild(puff);
+
+                requestAnimationFrame(() => {
+                    const dx = (Math.random() - 0.5) * 58;
+                    const dy = mode === 'plaster' ? (10 + Math.random() * 24) : (-12 - Math.random() * 34);
+                    puff.style.transform = `translate(${dx}px, ${dy}px) scale(0.35)`;
+                    puff.style.opacity = '0';
+                });
+                setTimeout(() => puff.remove(), 520);
+            }
+        }
+
+        function updateToolCursorPos(rect, clientX, clientY) {
+            const cursor = document.getElementById('fp-tool-cursor');
+            cursor.style.left = `${Math.max(6, Math.min(rect.width - 48, clientX - rect.left - 14))}px`;
+            cursor.style.top = `${Math.max(6, Math.min(rect.height - 48, clientY - rect.top - 28))}px`;
+            cursor.style.right = 'auto';
+            cursor.style.bottom = 'auto';
+        }
+
+        function handleCanvasInteraction(clientX, clientY, isTap = false) {
+            if (state.currentStage !== 2 && state.currentStage !== 4) return;
+            const rect = mainCanvas.getBoundingClientRect();
+            const x = ((clientX - rect.left) / rect.width) * 320;
+            const y = ((clientY - rect.top) / rect.height) * 320;
+
+            updateToolCursorPos(rect, clientX, clientY);
+
+            const now = Date.now();
+            if (state.currentStage === 2 && state.cleaningTool === 'scraper') {
+                if (isTap || now - lastTrowelSoundTime > 260) {
+                    lastTrowelSoundTime = now;
+                    SoundFX.trowel();
+                }
+            } else if (state.currentStage === 2 && state.cleaningTool === 'brush') {
+                if (isTap || now - lastBrushSoundTime > 130) {
+                    lastBrushSoundTime = now;
+                    SoundFX.brush();
+                }
+            } else if (state.currentStage === 4 && state.plasterPourActive) {
+                if (isTap || now - lastBrushSoundTime > 200) {
+                    lastBrushSoundTime = now;
+                    SoundFX.pour();
+                }
+            }
+
+            if (state.currentStage === 2 && state.cleaningTool === 'scraper') {
+                if (state.crustProgress >= 100) return;
+
+                const radius = isTap ? 54 : 46;
+                crustLayerCtx.globalCompositeOperation = 'destination-out';
+                const grad = crustLayerCtx.createRadialGradient(x, y, radius * 0.45, x, y, radius);
+                grad.addColorStop(0, 'rgba(0,0,0,1)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                crustLayerCtx.fillStyle = grad;
+                crustLayerCtx.beginPath();
+                crustLayerCtx.arc(x, y, radius, 0, Math.PI * 2);
+                crustLayerCtx.fill();
+
+                spawnDustParticles(rect, clientX, clientY, 'crust');
+
+                let cleared = markGridCells(state.crustGrid, x, y, radius * 0.92);
+                if (cleared >= 94) {
+                    cleared = 100;
+                    crustLayerCtx.clearRect(0, 0, 320, 320);
+                }
+                state.crustProgress = cleared;
+
+                renderCompositeCanvas(false);
+
+                document.getElementById('crust-progress-fill').style.width = `${state.crustProgress}%`;
+                document.getElementById('crust-percent-label').textContent = `${state.crustProgress}%`;
+                document.getElementById('cleaning-phase-badge').textContent =
+                    `Шаг 2А: Снимите корку археологической кельмой (${state.crustProgress}%)`;
+
+                if (state.crustProgress >= 100) {
+                    const btnBrush = document.getElementById('btn-tool-brush');
+                    btnBrush.disabled = false;
+                    btnBrush.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#5b7b4a] bg-[#f6efe2] hover:bg-[#e5ecd8] text-[#3d2e1e] flex flex-col items-center justify-center gap-1 transition cursor-pointer ring-2 ring-[#5b7b4a]/60';
+                    document.getElementById('brush-status-sub').textContent = 'Нажмите';
+                    document.getElementById('scraper-status-sub').textContent = 'Снято ✓';
+                    document.getElementById('wb-surface-status').textContent = 'Корка снята • Слой известняковой пыли';
+                    document.getElementById('cleaning-phase-badge').textContent =
+                        'Корка снята! Нажмите «2. Кисть», чтобы смести пыль';
+                }
+                return;
+            }
+
+            if (state.currentStage === 2 && state.cleaningTool === 'brush') {
+                if (state.crustProgress < 100 || state.dustProgress >= 100) return;
+
+                const radius = isTap ? 56 : 48;
+                dustLayerCtx.globalCompositeOperation = 'destination-out';
+                const grad = dustLayerCtx.createRadialGradient(x, y, radius * 0.45, x, y, radius);
+                grad.addColorStop(0, 'rgba(0,0,0,1)');
+                grad.addColorStop(1, 'rgba(0,0,0,0)');
+                dustLayerCtx.fillStyle = grad;
+                dustLayerCtx.beginPath();
+                dustLayerCtx.arc(x, y, radius, 0, Math.PI * 2);
+                dustLayerCtx.fill();
+
+                spawnDustParticles(rect, clientX, clientY, 'dust');
+
+                let cleared = markGridCells(state.dustGrid, x, y, radius * 0.92);
+                if (cleared >= 94) {
+                    cleared = 100;
+                    dustLayerCtx.clearRect(0, 0, 320, 320);
+                }
+                state.dustProgress = cleared;
+
+                renderCompositeCanvas(false);
+
+                document.getElementById('dust-progress-fill').style.width = `${state.dustProgress}%`;
+                document.getElementById('dust-percent-label').textContent = `${state.dustProgress}%`;
+                document.getElementById('cleaning-phase-badge').textContent =
+                    `Шаг 2Б: Смахните известняковую пыль широкой кистью (${state.dustProgress}%)`;
+
+                if (state.dustProgress >= 100) {
+                    document.getElementById('wb-surface-status').textContent = 'След полностью расчищен!';
+                    document.getElementById('cleaning-phase-badge').textContent =
+                        'Поверхность расчищена! Нажмите «Далее»';
+                    document.getElementById('brush-status-sub').textContent = 'Чисто ✓';
+
+                    const btnNext = document.getElementById('btn-stage2-next');
+                    btnNext.disabled = false;
+                    btnNext.className = 'p-2.5 sm:p-3 rounded-xl border-2 border-[#b85a34] bg-[#b85a34] hover:bg-[#a04d2e] text-white flex flex-col items-center justify-center gap-1 shadow transition cursor-pointer';
+                    document.getElementById('stage2-next-sub').textContent = 'К замерам';
+                }
+                return;
+            }
+
+            if (state.currentStage === 4 && state.plasterPourActive && !state.plasterDone) {
+                const radius = isTap ? 56 : 48;
+                mainCtx.globalCompositeOperation = 'source-over';
+                const pourGrad = mainCtx.createRadialGradient(x, y, radius * 0.15, x, y, radius);
+                pourGrad.addColorStop(0, 'rgba(246, 241, 232, 0.72)');
+                pourGrad.addColorStop(0.65, 'rgba(240, 233, 220, 0.36)');
+                pourGrad.addColorStop(1, 'rgba(240, 233, 220, 0)');
+                mainCtx.fillStyle = pourGrad;
+                mainCtx.beginPath();
+                mainCtx.arc(x, y, radius, 0, Math.PI * 2);
+                mainCtx.fill();
+
+                spawnDustParticles(rect, clientX, clientY, 'plaster');
+
+                let filled = markGridCells(state.plasterGrid, x, y, radius * 0.92);
+                if (filled >= 93) {
+                    filled = 100;
+                    const finishCloud = mainCtx.createRadialGradient(160, 160, 30, 160, 160, 155);
+                    finishCloud.addColorStop(0, 'rgba(246, 241, 232, 0.78)');
+                    finishCloud.addColorStop(0.75, 'rgba(242, 236, 224, 0.42)');
+                    finishCloud.addColorStop(1, 'rgba(242, 236, 224, 0)');
+                    mainCtx.fillStyle = finishCloud;
+                    mainCtx.beginPath();
+                    mainCtx.arc(160, 160, 155, 0, Math.PI * 2);
+                    mainCtx.fill();
+                }
+                state.plasterProgress = filled;
+
+                document.getElementById('pour-progress-fill').style.width = `${filled}%`;
+                document.getElementById('pour-percent-label').textContent = `${filled}%`;
+
+                if (filled >= 100) {
+                    state.plasterDone = true;
+                    state.plasterPourActive = false;
+                    document.getElementById('fp-tool-cursor').classList.add('hidden');
+                    document.getElementById('plaster-badge').classList.remove('opacity-0');
+                    document.getElementById('wb-surface-status').textContent = 'Слепок застыл и снят in situ';
+                    document.getElementById('stage4-inline-hint').classList.add('hidden');
+
+                    const btnPour = document.getElementById('btn-pour-plaster');
+                    btnPour.disabled = true;
+                    btnPour.className = 'w-full py-3 px-4 rounded-xl border-2 border-[#cbb289] bg-[#e5d9c5] text-[#5c4a38] font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-default';
+                    document.getElementById('btn-pour-plaster-text').textContent = 'Слепок готов ✓';
+
+                    const btnSend = document.getElementById('btn-send-lab');
+                    btnSend.className = 'w-full py-3 px-4 rounded-xl bg-[#5b7b4a] hover:bg-[#49693d] text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer';
+                }
+            }
+        }
+
+        mainCanvas.addEventListener('pointerdown', (e) => {
+            SoundFX.unlock();
+            if (state.currentStage === 4 && !state.plasterPourActive && !state.plasterDone) {
+                handlePourButtonClick();
+            }
+            isCanvasPointerDown = true;
+            handleCanvasInteraction(e.clientX, e.clientY, true);
+        });
+        mainCanvas.addEventListener('pointermove', (e) => {
+            if (!isCanvasPointerDown) return;
+            handleCanvasInteraction(e.clientX, e.clientY, false);
+        });
+        window.addEventListener('pointerup', () => { isCanvasPointerDown = false; });
+
+        /* --- ЭТАП 3: ПОЛЕВОЙ БЛОКНОТ И 3 СНИМКА --- */
+        function resetStage3UI() {
+            document.getElementById('notebook-status-badge').textContent = 'Не заполнено';
+            document.getElementById('notebook-status-badge').className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-[#e8dec8] text-[#544132]';
+            document.getElementById('notebook-entries').innerHTML = `<span class="text-[#8c735b] italic text-xs sm:text-sm font-sans">Нажмите «Записать замеры», чтобы внести параметры отпечатка в полевой журнал.</span>`;
+            document.getElementById('photo-btn-label').textContent = 'Снять ракурс (0/3)';
+            document.getElementById('stage3-photo-caption').textContent = 'Сделайте 3 снимка с разных ракурсов и запишите замеры в блокнот';
+            const btnNext = document.getElementById('btn-to-stage-4');
+            btnNext.disabled = true;
+            btnNext.textContent = 'Сначала заполните блокнот и сделайте 3 снимка';
+            btnNext.className = 'w-full py-2.5 px-4 rounded-xl bg-[#cbb289] text-white/85 font-bold text-xs sm:text-sm transition cursor-not-allowed shrink-0';
+        }
+
+        function recordNotebookMeasurements() {
+            const site = state.sites.find(s => s.id === state.activeSiteId);
+            if (!site || state.notebookDone) return;
+
+            state.notebookDone = true;
+            SoundFX.write();
+
+            document.getElementById('notebook-status-badge').textContent = 'Записано ✓';
+            document.getElementById('notebook-status-badge').className = 'text-xs font-bold px-2.5 py-0.5 rounded bg-[#5b7b4a] text-white';
+
+            const strideText = site.strideCm > 0 ? `${site.strideCm} см` : 'отсутствует (одиночный скол)';
+            const dir = site.compassDir || 'ЮВ';
+            document.getElementById('notebook-entries').innerHTML = `
+                <div>• Точка <b>${site.code} (Вальдесевильо)</b>: длина <b>${site.lengthCm} см</b>, ширина <b>${site.widthCm} см</b></div>
+                <div>• Глубина вдавливания: <b>${site.depthCm} см</b> | Шаг: <b>${strideText}</b></div>
+                <div>• Азимут оси: <b>${site.rotation}° ${dir}</b> — рельеф зафиксирован.</div>
+            `;
+            checkStage3Ready();
+        }
+
+        function takeAnglePhoto() {
+            if (state.photosCount >= 3) return;
+            state.photosCount++;
+            SoundFX.shutter();
+
+            const flash = document.getElementById('camera-flash-overlay');
+            flash.classList.remove('flash-effect');
+            void flash.offsetWidth;
+            flash.classList.add('flash-effect');
+
+            const printBox = document.getElementById('print-reveal-svg');
+            const viewScales = ['scale(0.88)', 'scale(0.85)', 'scale(0.87)'];
+            printBox.style.transform = viewScales[state.photosCount - 1];
+
+            const angles = [
+                'Снимок 1/3: Ортофото сверху с масштабной линейкой 10 см',
+                'Снимок 2/3: Косой боковой свет для выявления глубины рельефа',
+                'Снимок 3/3: Общий план отпечатка в контексте стратиграфического пласта'
+            ];
+            document.getElementById('photo-btn-label').textContent = `Снять ракурс (${state.photosCount}/3)`;
+            document.getElementById('stage3-photo-caption').textContent = angles[state.photosCount - 1];
+            checkStage3Ready();
+        }
+
+        function checkStage3Ready() {
+            if (state.notebookDone && state.photosCount >= 3) {
+                const btnNext = document.getElementById('btn-to-stage-4');
+                btnNext.disabled = false;
+                btnNext.textContent = 'Перейти к снятию слепка →';
+                btnNext.className = 'w-full py-2.5 px-4 rounded-xl bg-[#b85a34] hover:bg-[#a04d2e] text-white font-bold text-xs sm:text-sm shadow transition cursor-pointer shrink-0';
+            }
+        }
+
+        /* --- ЭТАП 4: ЗАЛИВКА СЛЕПКА --- */
+        function initPlasterPourCanvas() {
+            state.plasterGrid = Array.from({ length: 10 }, () => Array(10).fill(false));
+            mainCtx.globalCompositeOperation = 'source-over';
+            mainCtx.clearRect(0, 0, 320, 320);
+        }
+
+        function setCursorToPlasterBowl() {
+            const cursor = document.getElementById('fp-tool-cursor');
+            cursor.innerHTML = `
+                <svg width="48" height="48" viewBox="0 0 48 48">
+                    <path d="M6,18 C6,32 14,39 24,39 C34,39 42,32 42,18 Z" fill="#b86b43" stroke="#5e331b" stroke-width="2.5"/>
+                    <ellipse cx="24" cy="18" rx="18" ry="5" fill="#fcfaf5" stroke="#5e331b" stroke-width="2"/>
+                    <path d="M35,19 Q43,23 44,35" stroke="#fcfaf5" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                </svg>
+            `;
+        }
+
+        function handlePourButtonClick() {
+            if (state.plasterDone) return;
+            state.plasterPourActive = true;
+            document.getElementById('stage4-inline-hint').classList.add('hidden');
+            setCursorToPlasterBowl();
+            const cursor = document.getElementById('fp-tool-cursor');
+            cursor.classList.remove('hidden');
+            cursor.style.left = 'auto';
+            cursor.style.top = 'auto';
+            cursor.style.right = '12px';
+            cursor.style.bottom = '12px';
+            document.getElementById('btn-pour-plaster').className =
+                'w-full py-3 px-4 rounded-xl border-2 border-[#b85a34] bg-[#b85a34]/15 text-[#3d2e1e] font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition cursor-pointer';
+            document.getElementById('btn-pour-plaster-text').textContent = 'Водите чашей по отпечатку...';
+        }
+
+        function handleSendToLabClick() {
+            if (!state.plasterDone) {
+                document.getElementById('stage4-inline-hint').classList.remove('hidden');
+                return;
+            }
+            goToStage(5);
+        }
+
+        /* --- ЭТАП 5: ЛАБОРАТОРНЫЙ АНАЛИЗ --- */
+        function startLabAnalysis() {
+            const analyzingBox = document.getElementById('lab-analyzing-box');
+            const resultCard = document.getElementById('lab-result-card');
+            analyzingBox.classList.remove('hidden');
+            resultCard.classList.add('hidden');
+
+            const canvas = document.getElementById('lab-scanner-canvas');
+            const ctx = canvas.getContext('2d');
+            const startTime = performance.now();
+            const stepDuration = 3000;
+            const totalDuration = stepDuration * 3;
+            let lastLabStage = -1;
+
+            const stagesText = [
+                'Шаг 1: Лазерное 3D-сканирование поверхности гипсового слепка',
+                'Шаг 2: Морфометрия пальцев, глубины свода и угла расхождения',
+                'Шаг 3: Сверка морфотипа с эталонным каталогом Палеонтологического центра Энсисо'
+            ];
+
+            function renderScanner(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(1, elapsed / totalDuration);
+                const stageIdx = Math.min(2, Math.floor(elapsed / stepDuration));
+
+                if (stageIdx !== lastLabStage) {
+                    lastLabStage = stageIdx;
+                    SoundFX.labTick();
+                    document.getElementById('lab-step-counter').textContent = `Этап ${stageIdx + 1} / 3`;
+                    document.getElementById('lab-timer-label').textContent = stagesText[stageIdx];
+
+                    for (let c = 1; c <= 3; c++) {
+                        const chip = document.getElementById(`lab-chip-${c}`);
+                        if (c - 1 === stageIdx) {
+                            chip.className = 'bg-[#4d6b73] text-white p-1.5 rounded text-center font-bold border border-[#7ec4cf]';
+                        } else if (c - 1 < stageIdx) {
+                            chip.className = 'bg-[#5b7b4a]/60 text-white p-1.5 rounded text-center';
+                        } else {
+                            chip.className = 'bg-black/30 p-1.5 rounded text-center';
+                        }
+                    }
+                }
+
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                ctx.strokeStyle = 'rgba(126, 196, 207, 0.15)';
+                ctx.lineWidth = 1;
+                for (let x = 0; x < canvas.width; x += 24) {
+                    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+                }
+
+                ctx.strokeStyle = '#7ec4cf';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                for (let x = 0; x < canvas.width; x += 4) {
+                    const wave = Math.sin(x * 0.05 + elapsed * 0.01) * 14 * Math.sin((elapsed % stepDuration) / stepDuration * Math.PI);
+                    const ridge = Math.cos(x * 0.13 - elapsed * 0.007) * 8;
+                    const y = canvas.height / 2 + wave + ridge;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.stroke();
+
+                const scanX = ((elapsed % stepDuration) / stepDuration) * canvas.width;
+                ctx.strokeStyle = '#f4a261';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(scanX, 0);
+                ctx.lineTo(scanX, canvas.height);
+                ctx.stroke();
+
+                if (progress < 1) {
+                    state.labAnimFrame = requestAnimationFrame(renderScanner);
+                } else {
+                    showLabVerdict();
+                }
+            }
+
+            state.labAnimFrame = requestAnimationFrame(renderScanner);
+        }
+
+        function showLabVerdict() {
+            const site = state.sites.find(s => s.id === state.activeSiteId);
+            if (!site) return;
+
+            document.getElementById('lab-analyzing-box').classList.add('hidden');
+            document.getElementById('lab-result-card').classList.remove('hidden');
+
+            const isTargetMatch = site.category === state.mission.targetCategory;
+            const banner = document.getElementById('lab-verdict-banner');
+            const icon = document.getElementById('lab-verdict-icon');
+            const title = document.getElementById('lab-verdict-title');
+            const sub = document.getElementById('lab-verdict-sub');
+            const finishBtn = document.getElementById('btn-finish-site');
+
+            if (isTargetMatch) {
+                SoundFX.success();
+                banner.className = 'p-2.5 rounded-2xl border-2 border-[#5b7b4a] bg-[#5b7b4a]/15 text-[#2d4224] font-bold text-xs sm:text-sm flex items-center gap-2.5 shrink-0';
+                icon.textContent = '✅';
+                title.textContent = 'Целевой объект подтверждён — засчитано в миссию!';
+                sub.textContent = 'Запись добавлена в каталог экспедиции.';
+                finishBtn.textContent = 'Засчитать в миссию и вернуться на пласт';
+            } else if (site.category === 'theropod' || site.category === 'iguanodont' || site.category === 'sauropod') {
+                SoundFX.neutral();
+                banner.className = 'p-2.5 rounded-2xl border-2 border-[#b85a34] bg-[#b85a34]/15 text-[#5e2a17] font-bold text-xs sm:text-sm flex items-center gap-2.5 shrink-0';
+                icon.textContent = '📂';
+                title.textContent = 'Нецелевой вид динозавра — отправлено в общий научный архив Вальдесевильо';
+                sub.textContent = 'Ценная находка для науки, но мы ищем другую группу.';
+                finishBtn.textContent = 'Отправить в общий архив и вернуться на пласт';
+            } else if (site.category === 'ancient_fauna') {
+                SoundFX.neutral();
+                banner.className = 'p-2.5 rounded-2xl border-2 border-[#3f767c] bg-[#3f767c]/15 text-[#1f4448] font-bold text-xs sm:text-sm flex items-center gap-2.5 shrink-0';
+                icon.textContent = getAncientFaunaIcon(site);
+                title.textContent = 'Не динозавр: отпечаток иной мезозойской фауны (зафиксировано в каталоге)';
+                sub.textContent = 'Сопутствующая фауна мелового периода Ла-Риохи.';
+                finishBtn.textContent = 'Зафиксировать в каталоге и вернуться на пласт';
+            } else if (site.category === 'false_positive') {
+                SoundFX.neutral();
+                banner.className = 'p-2.5 rounded-2xl border-2 border-[#7d6448] bg-[#dfd0b8]/65 text-[#4a392b] font-bold text-xs sm:text-sm flex items-center gap-2.5 shrink-0';
+                icon.textContent = '🪨';
+                title.textContent = 'Пустышка: природное выветривание породы — в научный архив не передаётся';
+                sub.textContent = 'Естественное геологическое образование без следов фауны.';
+                finishBtn.textContent = 'Закрыть и вернуться на пласт';
+            } else {
+                SoundFX.neutral();
+                banner.className = 'p-2.5 rounded-2xl border-2 border-[#9e623c] bg-[#f4e4d4] text-[#573420] font-bold text-xs sm:text-sm flex items-center gap-2.5 shrink-0';
+                icon.textContent = site.curiosityKey === 'boot' ? '🥾' : '🐕';
+                title.textContent = 'Курьёз экспедиции: современный след — в палеонтологический архив не принимается';
+                sub.textContent = 'Современный след на склоне Вальдесевильо.';
+                finishBtn.textContent = 'Закрыть и вернуться на пласт';
+            }
+
+            document.getElementById('res-group').textContent = site.groupName;
+            document.getElementById('res-age').textContent = site.ageSize;
+            document.getElementById('res-pace').textContent = site.pace;
+            document.getElementById('res-social').textContent = site.social;
+            document.getElementById('res-note').textContent = site.note;
+        }
+
+        function finishSiteAndClose() {
+            const site = state.sites.find(s => s.id === state.activeSiteId);
+            if (!site) return;
+
+            const isTargetMatch = site.category === state.mission.targetCategory;
+            const isOtherDino = !isTargetMatch &&
+                (site.category === 'theropod' || site.category === 'iguanodont' || site.category === 'sauropod');
+            const isAncientFauna = site.category === 'ancient_fauna';
+            const sendsToArchive = isTargetMatch || isOtherDino || isAncientFauna;
+
+            site.status = 'completed';
+
+            if (site.category === 'false_positive') {
+                recordDecoyDiscovery(site);
+            }
+
+            if (sendsToArchive) {
+                state.archive.push({
+                    ...site,
+                    isTargetMatch
+                });
+            }
+
+            if (isOtherDino) {
+                achProgress.nonTargetDinosArchived++;
+                saveAchievementData(achProgress);
+                if (achProgress.nonTargetDinosArchived >= 5) {
+                    unlockAchievement('archive_keeper');
+                }
+            }
+            if (isAncientFauna) {
+                achProgress.faunaLogged++;
+                saveAchievementData(achProgress);
+                unlockAchievement('mesozoic_fauna');
+            }
+            if (site.category === 'expedition_humor') {
+                if (site.curiosityKey === 'boot') achProgress.foundBoot = true;
+                if (site.curiosityKey === 'dog') achProgress.foundDog = true;
+                saveAchievementData(achProgress);
+                if (achProgress.foundBoot && achProgress.foundDog) {
+                    unlockAchievement('camp_detective');
+                }
+            }
+
+            closeWorkbench();
+            updateHUD();
+            renderSlabSites();
+
+            const foundTargets = state.archive.filter(item => item.isTargetMatch).length;
+            if (foundTargets >= 5) {
+                setTimeout(openVictoryModal, 350);
+            }
+        }
+
+        /* ============================================================================
+           ПОЛЕВОЙ ЖУРНАЛ И ЭКРАН ПОБЕДЫ
+           ============================================================================ */
+        function openJournalModal() {
+            const list = document.getElementById('journal-list');
+            if (state.archive.length === 0) {
+                list.innerHTML = `<p class="text-sm text-[#6e5844] text-center py-8">Пока ни один слепок не внесён в научный каталог. Исследуйте точки на пласте Вальдесевильо!</p>`;
+            } else {
+                list.innerHTML = state.archive.map(item => {
+                    const badge = item.isTargetMatch
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#5b7b4a] text-white">Целевой след ✓</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-[#8c735b] text-white">Общий каталог</span>`;
+                    const speciesIcon = item.category === 'ancient_fauna' ? `<span class="text-base">${getAncientFaunaIcon(item)}</span>` : '';
+                    return `
+                        <div class="bg-[#f6efe2] rounded-2xl p-3.5 border border-[#d8c3a0] flex items-start gap-3">
+                            <div class="w-14 h-14 rounded-xl bg-[#dfd0b8] border border-[#bfa57e] flex items-center justify-center shrink-0">
+                                ${getFootprintSVG(item.visualType, false)}
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                                    <span class="font-bold text-sm text-[#3d2e1e] inline-flex items-center gap-1.5">${speciesIcon}<span>Точка ${item.code}: ${item.groupName}</span></span>
+                                    ${badge}
+                                </div>
+                                <div class="text-xs text-[#544132]">
+                                    <b>Возраст:</b> ${item.ageSize} • <b>Темп:</b> ${item.pace} • <b>Группа:</b> ${item.social}
+                                </div>
+                                <p class="text-xs text-[#6e5844] italic mt-1">${item.note}</p>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const modal = document.getElementById('modal-journal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeJournalModal() {
+            const modal = document.getElementById('modal-journal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openVictoryModal() {
+            SoundFX.success();
+            const foundTargets = state.archive.filter(i => i.isTargetMatch).length;
+            const otherDinos = state.archive.filter(i =>
+                !i.isTargetMatch && (i.category === 'theropod' || i.category === 'iguanodont' || i.category === 'sauropod')
+            ).length;
+            const faunaAndCuriosities = state.sites.filter(s =>
+                s.status === 'completed' && (s.category === 'ancient_fauna' || s.category === 'expedition_humor')
+            ).length;
+
+            unlockAchievement(`mission_${state.mission.id}`);
+            if (state.isRandomMode) {
+                unlockAchievement('mission_random');
+            }
+            if (achProgress.unlocked['mission_theropod'] &&
+                achProgress.unlocked['mission_iguanodont'] &&
+                achProgress.unlocked['mission_sauropod']) {
+                unlockAchievement('master_valdecevillo');
+            }
+            if (state.wrongHypothesesThisMission === 0) {
+                unlockAchievement('flawless_fieldwork');
+            }
+
+            document.getElementById('victory-subtitle').textContent =
+                `Вы успешно определили все 5 следов по заданию «${state.mission.title}».`;
+            document.getElementById('stat-targets').textContent = `${foundTargets} / 5`;
+            document.getElementById('stat-side').textContent = otherDinos;
+            document.getElementById('stat-fauna').textContent = faunaAndCuriosities;
+            updateAchievementBadges();
+
+            const modal = document.getElementById('modal-victory');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        window.addEventListener('load', () => {
+            updateAchievementBadges();
+            window.history.pushState({ valdecevilloGuard: true }, '', window.location.href);
+            window.addEventListener('popstate', () => {
+                const startHidden = document.getElementById('screen-start').classList.contains('hidden');
+                const victoryVisible = !document.getElementById('modal-victory').classList.contains('hidden');
+                if (startHidden && !victoryVisible) {
+                    window.history.pushState({ valdecevilloGuard: true }, '', window.location.href);
+                    openConfirmModal(
+                        'Подтвердите переход назад',
+                        'Вы нажали «Назад». Если выйти к выбору цели сейчас, текущий прогресс по точкам на пласте будет сброшен. Выйти?',
+                        'Да, выйти',
+                        performReturnToStartScreen
+                    );
+                }
+            });
+        });
+    </script>
+</body>
+</html>
